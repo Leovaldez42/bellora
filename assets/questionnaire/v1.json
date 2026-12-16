@@ -1,0 +1,1786 @@
+{
+  "id": "v1",
+  "locale": "en-IN",
+  "estimatedMinutes": 10,
+  "places": [
+    {
+      "state": "Andhra Pradesh",
+      "cities": [
+        "Visakhapatnam",
+        "Vijayawada",
+        "Guntur"
+      ]
+    },
+    {
+      "state": "Arunachal Pradesh",
+      "cities": [
+        "Itanagar"
+      ]
+    },
+    {
+      "state": "Assam",
+      "cities": [
+        "Guwahati",
+        "Dibrugarh"
+      ]
+    },
+    {
+      "state": "Bihar",
+      "cities": [
+        "Patna",
+        "Gaya"
+      ]
+    },
+    {
+      "state": "Chhattisgarh",
+      "cities": [
+        "Raipur"
+      ]
+    },
+    {
+      "state": "Goa",
+      "cities": [
+        "Panaji",
+        "Margao"
+      ]
+    },
+    {
+      "state": "Gujarat",
+      "cities": [
+        "Ahmedabad",
+        "Surat",
+        "Vadodara",
+        "Rajkot"
+      ]
+    },
+    {
+      "state": "Haryana",
+      "cities": [
+        "Gurugram",
+        "Faridabad"
+      ]
+    },
+    {
+      "state": "Himachal Pradesh",
+      "cities": [
+        "Shimla"
+      ]
+    },
+    {
+      "state": "Jharkhand",
+      "cities": [
+        "Ranchi",
+        "Jamshedpur"
+      ]
+    },
+    {
+      "state": "Karnataka",
+      "cities": [
+        "Bengaluru",
+        "Mysuru",
+        "Mangaluru"
+      ]
+    },
+    {
+      "state": "Kerala",
+      "cities": [
+        "Thiruvananthapuram",
+        "Kochi",
+        "Kozhikode"
+      ]
+    },
+    {
+      "state": "Madhya Pradesh",
+      "cities": [
+        "Bhopal",
+        "Indore"
+      ]
+    },
+    {
+      "state": "Maharashtra",
+      "cities": [
+        "Mumbai",
+        "Navi Mumbai",
+        "Pune",
+        "Nagpur",
+        "Nashik",
+        "Thane"
+      ]
+    },
+    {
+      "state": "Manipur",
+      "cities": [
+        "Imphal"
+      ]
+    },
+    {
+      "state": "Meghalaya",
+      "cities": [
+        "Shillong"
+      ]
+    },
+    {
+      "state": "Mizoram",
+      "cities": [
+        "Aizawl"
+      ]
+    },
+    {
+      "state": "Nagaland",
+      "cities": [
+        "Kohima"
+      ]
+    },
+    {
+      "state": "Odisha",
+      "cities": [
+        "Bhubaneswar",
+        "Cuttack"
+      ]
+    },
+    {
+      "state": "Punjab",
+      "cities": [
+        "Ludhiana",
+        "Amritsar"
+      ]
+    },
+    {
+      "state": "Rajasthan",
+      "cities": [
+        "Jaipur",
+        "Udaipur",
+        "Jodhpur"
+      ]
+    },
+    {
+      "state": "Sikkim",
+      "cities": [
+        "Gangtok"
+      ]
+    },
+    {
+      "state": "Tamil Nadu",
+      "cities": [
+        "Chennai",
+        "Coimbatore",
+        "Madurai"
+      ]
+    },
+    {
+      "state": "Telangana",
+      "cities": [
+        "Hyderabad",
+        "Warangal"
+      ]
+    },
+    {
+      "state": "Tripura",
+      "cities": [
+        "Agartala"
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "cities": [
+        "Lucknow",
+        "Noida",
+        "Kanpur",
+        "Varanasi",
+        "Ghaziabad"
+      ]
+    },
+    {
+      "state": "Uttarakhand",
+      "cities": [
+        "Dehradun"
+      ]
+    },
+    {
+      "state": "West Bengal",
+      "cities": [
+        "Kolkata",
+        "Siliguri"
+      ]
+    },
+    {
+      "state": "Andaman and Nicobar Islands",
+      "cities": [
+        "Port Blair"
+      ]
+    },
+    {
+      "state": "Chandigarh",
+      "cities": [
+        "Chandigarh"
+      ]
+    },
+    {
+      "state": "Dadra and Nagar Haveli and Daman and Diu",
+      "cities": [
+        "Daman"
+      ]
+    },
+    {
+      "state": "Delhi",
+      "cities": [
+        "New Delhi"
+      ]
+    },
+    {
+      "state": "Jammu and Kashmir",
+      "cities": [
+        "Srinagar",
+        "Jammu"
+      ]
+    },
+    {
+      "state": "Ladakh",
+      "cities": [
+        "Leh"
+      ]
+    },
+    {
+      "state": "Lakshadweep",
+      "cities": [
+        "Kavaratti"
+      ]
+    },
+    {
+      "state": "Puducherry",
+      "cities": [
+        "Puducherry"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "basics",
+      "title": "The basics",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "What should we call you?",
+          "type": "textFields",
+          "required": true,
+          "usage": [
+            "profile",
+            "reviewer"
+          ],
+          "weight": null,
+          "privacy": "Your first name is shown on your profile. Your surname is only for our team.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "fields": [
+              {
+                "id": "firstName",
+                "label": "First name",
+                "required": true,
+                "maxLength": 40
+              },
+              {
+                "id": "surname",
+                "label": "Surname",
+                "required": true,
+                "maxLength": 40,
+                "hint": "Only our team sees this"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": "When is your birthday?",
+          "type": "date",
+          "required": true,
+          "usage": [
+            "safety",
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "Only your age is shown, never the date. We use it to keep Bellora for adults.",
+          "whyWeAsk": "We ask so Bellora stays for adults, and so age can be part of who you meet.",
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "minAge": 18
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": "How do you describe yourself?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "reviewer"
+          ],
+          "weight": 3,
+          "privacy": "Our team uses this to balance each city. It is not shown as a label on your profile.",
+          "whyWeAsk": "Reviewers use this when keeping a city near an even balance. Same-gender pools are decided city by city, later.",
+          "helper": "Same-gender introductions are decided per city later. Until then we'll be honest about what your city can offer.",
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "woman",
+                "label": "Woman"
+              },
+              {
+                "id": "man",
+                "label": "Man"
+              },
+              {
+                "id": "nonbinary",
+                "label": "Non-binary"
+              },
+              {
+                "id": "self",
+                "label": "I'd describe it myself",
+                "textLabel": "How would you describe yourself?",
+                "textMax": 40
+              }
+            ]
+          }
+        },
+        {
+          "id": "q4",
+          "prompt": "Who would you like to meet?",
+          "type": "multiSelect",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile.",
+          "whyWeAsk": null,
+          "helper": "Choose every group you'd like to be introduced to.",
+          "canHide": false,
+          "spec": {
+            "min": 1,
+            "max": 3,
+            "options": [
+              {
+                "id": "women",
+                "label": "Women"
+              },
+              {
+                "id": "men",
+                "label": "Men"
+              },
+              {
+                "id": "nonbinary",
+                "label": "Non-binary people"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q5",
+          "prompt": "Where are you based?",
+          "type": "place",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "Your city is shown on your profile, and it decides which city's queue you join.",
+          "whyWeAsk": null,
+          "helper": "Search for a state or city. If yours is not listed, choose somewhere else.",
+          "canHide": false,
+          "spec": {}
+        },
+        {
+          "id": "q6",
+          "prompt": "Would you move for the right person?",
+          "type": "singleSelectWithToggle",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "anywhere",
+                "label": "Yes, anywhere in India"
+              },
+              {
+                "id": "region",
+                "label": "Yes, within my region"
+              },
+              {
+                "id": "maybe",
+                "label": "Maybe, it depends"
+              },
+              {
+                "id": "stay",
+                "label": "I'd rather stay put"
+              }
+            ],
+            "toggle": {
+              "id": "abroad",
+              "label": "Also open to settling abroad"
+            }
+          }
+        },
+        {
+          "id": "q7",
+          "prompt": "Which languages do you feel at home in?",
+          "type": "multiSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 2,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "min": 1,
+            "max": 5,
+            "presentation": "chips",
+            "options": [
+              {
+                "id": "english",
+                "label": "English"
+              },
+              {
+                "id": "hindi",
+                "label": "Hindi"
+              },
+              {
+                "id": "marathi",
+                "label": "Marathi"
+              },
+              {
+                "id": "gujarati",
+                "label": "Gujarati"
+              },
+              {
+                "id": "bengali",
+                "label": "Bengali"
+              },
+              {
+                "id": "tamil",
+                "label": "Tamil"
+              },
+              {
+                "id": "telugu",
+                "label": "Telugu"
+              },
+              {
+                "id": "kannada",
+                "label": "Kannada"
+              },
+              {
+                "id": "malayalam",
+                "label": "Malayalam"
+              },
+              {
+                "id": "punjabi",
+                "label": "Punjabi"
+              },
+              {
+                "id": "odia",
+                "label": "Odia"
+              },
+              {
+                "id": "urdu",
+                "label": "Urdu"
+              },
+              {
+                "id": "assamese",
+                "label": "Assamese"
+              },
+              {
+                "id": "other",
+                "label": "Other"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q8",
+          "prompt": "How tall are you?",
+          "type": "height",
+          "required": false,
+          "usage": [
+            "profile"
+          ],
+          "weight": null,
+          "privacy": "Optional. Shown on your profile if you add it.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "minCm": 120,
+            "maxCm": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "looking",
+      "title": "What you're looking for",
+      "questions": [
+        {
+          "id": "q9",
+          "prompt": "What brings you to Bellora?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "reviewer"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Our team reads this too.",
+          "whyWeAsk": null,
+          "helper": "If you're still figuring it out, say so. A person will follow up kindly. It is not an automatic no.",
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "serious",
+                "label": "A serious relationship that could lead to marriage"
+              },
+              {
+                "id": "ready",
+                "label": "I'm ready for marriage when I meet the right person"
+              },
+              {
+                "id": "soon",
+                "label": "I'd like to be married within the next year or two"
+              },
+              {
+                "id": "figuring",
+                "label": "I'm still figuring out what I want"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q10",
+          "prompt": "Roughly when would you like to be married?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "reviewer"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Our team reads this too.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "12m",
+                "label": "Within 12 months"
+              },
+              {
+                "id": "1to2",
+                "label": "In 1–2 years"
+              },
+              {
+                "id": "2to3",
+                "label": "In 2–3 years"
+              },
+              {
+                "id": "none",
+                "label": "No fixed timeline"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q11",
+          "prompt": "Have you been married before?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "safety",
+            "profile",
+            "matching"
+          ],
+          "weight": null,
+          "privacy": "Shown on your profile. Someone else can set a past marriage as a firm no.",
+          "whyWeAsk": "We ask so nobody is surprised later. A past marriage can be a firm no for someone else.",
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "never",
+                "label": "Never married"
+              },
+              {
+                "id": "divorced",
+                "label": "Divorced"
+              },
+              {
+                "id": "widowed",
+                "label": "Widowed"
+              },
+              {
+                "id": "separated",
+                "label": "Legally separated"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q12",
+          "prompt": "Do you have children?",
+          "type": "singleSelect",
+          "required": false,
+          "usage": [
+            "profile",
+            "matching"
+          ],
+          "weight": null,
+          "privacy": "Optional. Shown on your profile if you answer. Someone else can set having children as a firm no.",
+          "whyWeAsk": "You can skip this, or say prefer not to say. Neither is treated as having children. A yes can be a firm no for someone else.",
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "no",
+                "label": "No"
+              },
+              {
+                "id": "with_me",
+                "label": "Yes, they live with me"
+              },
+              {
+                "id": "elsewhere",
+                "label": "Yes, they live elsewhere"
+              },
+              {
+                "id": "prefer_not",
+                "label": "Prefer not to say"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q13",
+          "prompt": "How do you feel about having children?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching as a soft preference, never as a filter. Shown on your profile.",
+          "whyWeAsk": "This adds to a match score only. It is never a must-have or a hard filter.",
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "want",
+                "label": "I'd like children"
+              },
+              {
+                "id": "open",
+                "label": "I'm open to it"
+              },
+              {
+                "id": "unsure",
+                "label": "I'm not sure yet"
+              },
+              {
+                "id": "no",
+                "label": "I don't want children"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "title": "Values and beliefs",
+      "questions": [
+        {
+          "id": "q14",
+          "prompt": "What is your faith or background?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "You can hide this from your profile. Many people want a partner who shares or respects their faith.",
+          "whyWeAsk": "Many people want a partner who shares or respects their faith. You can choose prefer not to say, and you can hide it from your profile.",
+          "helper": null,
+          "canHide": true,
+          "spec": {
+            "options": [
+              {
+                "id": "hindu",
+                "label": "Hindu"
+              },
+              {
+                "id": "muslim",
+                "label": "Muslim"
+              },
+              {
+                "id": "christian",
+                "label": "Christian"
+              },
+              {
+                "id": "sikh",
+                "label": "Sikh"
+              },
+              {
+                "id": "jain",
+                "label": "Jain"
+              },
+              {
+                "id": "buddhist",
+                "label": "Buddhist"
+              },
+              {
+                "id": "parsi",
+                "label": "Parsi"
+              },
+              {
+                "id": "jewish",
+                "label": "Jewish"
+              },
+              {
+                "id": "spiritual",
+                "label": "Spiritual, not religious"
+              },
+              {
+                "id": "none",
+                "label": "Not religious"
+              },
+              {
+                "id": "other",
+                "label": "Other",
+                "textLabel": "Your words",
+                "textMax": 40
+              },
+              {
+                "id": "prefer_not",
+                "label": "Prefer not to say"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q15",
+          "prompt": "How much does faith shape your daily life?",
+          "type": "slider",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "You can hide this from your profile. Used for matching.",
+          "whyWeAsk": "This sits beside faith, and you can hide it from your profile.",
+          "helper": null,
+          "canHide": true,
+          "spec": {
+            "min": 1,
+            "max": 5,
+            "minLabel": "Not at all",
+            "maxLabel": "At the centre of my life"
+          }
+        },
+        {
+          "id": "q16",
+          "prompt": "Would you be open to a partner of a different faith?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile. Same faith only is treated as a firm preference.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "happily",
+                "label": "Yes, happily"
+              },
+              {
+                "id": "values",
+                "label": "Yes, if our values align"
+              },
+              {
+                "id": "prefer",
+                "label": "I'd prefer the same faith"
+              },
+              {
+                "id": "only",
+                "label": "Same faith only"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q17",
+          "prompt": "Which three values matter most in a partner?",
+          "type": "multiSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "exact": 3,
+            "presentation": "chips",
+            "options": [
+              {
+                "id": "honesty",
+                "label": "Honesty"
+              },
+              {
+                "id": "kindness",
+                "label": "Kindness"
+              },
+              {
+                "id": "respect",
+                "label": "Respect"
+              },
+              {
+                "id": "family",
+                "label": "Family"
+              },
+              {
+                "id": "ambition",
+                "label": "Ambition"
+              },
+              {
+                "id": "faith",
+                "label": "Faith"
+              },
+              {
+                "id": "humour",
+                "label": "Humour"
+              },
+              {
+                "id": "independence",
+                "label": "Independence"
+              },
+              {
+                "id": "stability",
+                "label": "Stability"
+              },
+              {
+                "id": "curiosity",
+                "label": "Curiosity"
+              },
+              {
+                "id": "maturity",
+                "label": "Emotional maturity"
+              },
+              {
+                "id": "adventure",
+                "label": "Adventure"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Family",
+      "questions": [
+        {
+          "id": "q18",
+          "prompt": "After marriage, what home life feels right?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "with_parents",
+                "label": "Living with my parents"
+              },
+              {
+                "id": "close",
+                "label": "Close to my parents, in our own home"
+              },
+              {
+                "id": "independent",
+                "label": "Our own place, independent"
+              },
+              {
+                "id": "flexible",
+                "label": "Flexible, it depends on us"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q19",
+          "prompt": "How involved should families be in choosing a partner?",
+          "type": "slider",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "min": 1,
+            "max": 5,
+            "minLabel": "Our decision, families informed",
+            "maxLabel": "Families closely involved"
+          }
+        },
+        {
+          "id": "q20",
+          "prompt": "What kind of home did you grow up in?",
+          "type": "singleSelect",
+          "required": false,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 1,
+          "privacy": "Optional. Shown on your profile and used lightly for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "joint",
+                "label": "Joint family"
+              },
+              {
+                "id": "nuclear",
+                "label": "Nuclear family"
+              },
+              {
+                "id": "single",
+                "label": "Raised by a single parent"
+              },
+              {
+                "id": "other",
+                "label": "Something else"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "title": "Everyday life",
+      "questions": [
+        {
+          "id": "q21",
+          "prompt": "What's usually on your plate?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 3,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "veg",
+                "label": "Vegetarian"
+              },
+              {
+                "id": "egg",
+                "label": "Eggetarian"
+              },
+              {
+                "id": "nonveg",
+                "label": "Non-vegetarian"
+              },
+              {
+                "id": "vegan",
+                "label": "Vegan"
+              },
+              {
+                "id": "jain",
+                "label": "Jain"
+              },
+              {
+                "id": "flexible",
+                "label": "Flexible"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q22",
+          "prompt": "Drinking and smoking: where do you stand?",
+          "type": "pairedSelects",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 2,
+          "privacy": "You can hide this from your profile. Used for matching.",
+          "whyWeAsk": "You can hide this from your profile.",
+          "helper": null,
+          "canHide": true,
+          "spec": {
+            "parts": [
+              {
+                "id": "drinking",
+                "label": "Drinking",
+                "options": [
+                  {
+                    "id": "never",
+                    "label": "Never"
+                  },
+                  {
+                    "id": "occasionally",
+                    "label": "Occasionally"
+                  },
+                  {
+                    "id": "regularly",
+                    "label": "Regularly"
+                  },
+                  {
+                    "id": "prefer_not",
+                    "label": "Prefer not to say"
+                  }
+                ]
+              },
+              {
+                "id": "smoking",
+                "label": "Smoking or vaping",
+                "options": [
+                  {
+                    "id": "never",
+                    "label": "Never"
+                  },
+                  {
+                    "id": "occasionally",
+                    "label": "Occasionally"
+                  },
+                  {
+                    "id": "regularly",
+                    "label": "Regularly"
+                  },
+                  {
+                    "id": "quitting",
+                    "label": "Quitting"
+                  },
+                  {
+                    "id": "prefer_not",
+                    "label": "Prefer not to say"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "q23",
+          "prompt": "How does fitness fit into your life?",
+          "type": "slider",
+          "required": false,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 1,
+          "privacy": "Optional. Shown on your profile if you answer.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "min": 1,
+            "max": 5,
+            "minLabel": "Not a focus",
+            "maxLabel": "Central to my routine"
+          }
+        },
+        {
+          "id": "q24",
+          "prompt": "What does your week look like?",
+          "type": "selectAndChips",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 2,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": "Choose a work rhythm, and up to two ways you like to spend weekends.",
+          "canHide": false,
+          "spec": {
+            "select": {
+              "id": "rhythm",
+              "label": "Work rhythm",
+              "options": [
+                {
+                  "id": "regular",
+                  "label": "Regular hours"
+                },
+                {
+                  "id": "long",
+                  "label": "Long or demanding hours"
+                },
+                {
+                  "id": "flexible",
+                  "label": "Flexible or remote"
+                },
+                {
+                  "id": "shifts",
+                  "label": "Shifts or frequent travel"
+                }
+              ]
+            },
+            "chips": {
+              "id": "weekends",
+              "label": "Weekends I love",
+              "min": 0,
+              "max": 2,
+              "options": [
+                {
+                  "id": "family",
+                  "label": "Family time"
+                },
+                {
+                  "id": "friends",
+                  "label": "Friends and outings"
+                },
+                {
+                  "id": "quiet",
+                  "label": "Quiet time at home"
+                },
+                {
+                  "id": "travel",
+                  "label": "Travel and outdoors"
+                },
+                {
+                  "id": "hobbies",
+                  "label": "Hobbies and learning"
+                },
+                {
+                  "id": "faith",
+                  "label": "Faith or community"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Work and education",
+      "questions": [
+        {
+          "id": "q25",
+          "prompt": "What's your highest education?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "profile",
+            "reviewer",
+            "matching"
+          ],
+          "weight": 1,
+          "privacy": "Shown on your profile. Our team can see it. Used lightly for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "class12",
+                "label": "Class 12"
+              },
+              {
+                "id": "diploma",
+                "label": "Diploma"
+              },
+              {
+                "id": "bachelors",
+                "label": "Bachelor's"
+              },
+              {
+                "id": "masters",
+                "label": "Master's"
+              },
+              {
+                "id": "doctorate",
+                "label": "Doctorate or professional degree (MBBS, CA, LLB…)"
+              },
+              {
+                "id": "other",
+                "label": "Other"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q26",
+          "prompt": "What do you do?",
+          "type": "fieldAndTitle",
+          "required": true,
+          "usage": [
+            "profile",
+            "reviewer",
+            "matching"
+          ],
+          "weight": 1,
+          "privacy": "Your field is shown on your profile. A job title is optional.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "technology",
+                "label": "Technology"
+              },
+              {
+                "id": "healthcare",
+                "label": "Healthcare"
+              },
+              {
+                "id": "finance",
+                "label": "Finance"
+              },
+              {
+                "id": "education",
+                "label": "Education"
+              },
+              {
+                "id": "government",
+                "label": "Government or civil services"
+              },
+              {
+                "id": "business",
+                "label": "Business or entrepreneur"
+              },
+              {
+                "id": "law",
+                "label": "Law"
+              },
+              {
+                "id": "engineering",
+                "label": "Engineering"
+              },
+              {
+                "id": "creative",
+                "label": "Creative or media"
+              },
+              {
+                "id": "student",
+                "label": "Student"
+              },
+              {
+                "id": "homemaker",
+                "label": "Homemaker"
+              },
+              {
+                "id": "other",
+                "label": "Other"
+              }
+            ],
+            "title": {
+              "id": "title",
+              "label": "Job title, if you'd like to add one",
+              "maxLength": 60
+            }
+          }
+        },
+        {
+          "id": "q27",
+          "prompt": "Where do you see your career going?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 2,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "ambitious",
+                "label": "Building something ambitious"
+              },
+              {
+                "id": "steady",
+                "label": "Growing steadily in my field"
+              },
+              {
+                "id": "balance",
+                "label": "Balancing work and life is the goal"
+              },
+              {
+                "id": "change",
+                "label": "Open to a change of direction"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q28",
+          "prompt": "After marriage, how do you picture both careers?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile.",
+          "whyWeAsk": null,
+          "helper": "Worded so it can fit any partnership.",
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "both",
+                "label": "Both of us keep working"
+              },
+              {
+                "id": "flexible",
+                "label": "Flexible, we'll decide together"
+              },
+              {
+                "id": "home",
+                "label": "One of us focuses on home and family for a while"
+              },
+              {
+                "id": "unsure",
+                "label": "Not sure yet"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q29",
+          "prompt": "Annual income",
+          "type": "singleSelect",
+          "required": false,
+          "usage": [
+            "reviewer"
+          ],
+          "weight": null,
+          "privacy": "Only our review team sees this. It is never shown to anyone, and never used to decide who we welcome.",
+          "whyWeAsk": "Only our review team sees this. It is never shown, never used to match, and never an entry gate.",
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "under5",
+                "label": "Under ₹5 lakh"
+              },
+              {
+                "id": "5to10",
+                "label": "₹5–10 lakh"
+              },
+              {
+                "id": "10to20",
+                "label": "₹10–20 lakh"
+              },
+              {
+                "id": "20to40",
+                "label": "₹20–40 lakh"
+              },
+              {
+                "id": "40plus",
+                "label": "₹40 lakh+"
+              },
+              {
+                "id": "prefer_not",
+                "label": "Prefer not to say"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "title": "You, up close",
+      "questions": [
+        {
+          "id": "q30",
+          "prompt": "When you disagree with someone you love, you usually…",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "talk",
+                "label": "Talk it through right away"
+              },
+              {
+                "id": "space",
+                "label": "Take a little space, then talk"
+              },
+              {
+                "id": "write",
+                "label": "Think or write it through first"
+              },
+              {
+                "id": "wait",
+                "label": "Wait for it to pass"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q31",
+          "prompt": "How do you feel most loved?",
+          "type": "multiSelect",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 2,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "exact": 2,
+            "presentation": "chips",
+            "options": [
+              {
+                "id": "words",
+                "label": "Kind words"
+              },
+              {
+                "id": "time",
+                "label": "Quality time"
+              },
+              {
+                "id": "acts",
+                "label": "Helpful acts"
+              },
+              {
+                "id": "gifts",
+                "label": "Thoughtful gifts"
+              },
+              {
+                "id": "affection",
+                "label": "Physical affection"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q32",
+          "prompt": "Where do you recharge?",
+          "type": "slider",
+          "required": true,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 2,
+          "privacy": "Shown on your profile and used for matching.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "min": 1,
+            "max": 5,
+            "minLabel": "Alone, in quiet",
+            "maxLabel": "Around people"
+          }
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": "In your own words",
+      "questions": [
+        {
+          "id": "q33",
+          "prompt": "In your own words, what kind of relationship are you hoping to build?",
+          "type": "shortText",
+          "required": true,
+          "usage": [
+            "reviewer",
+            "profile"
+          ],
+          "weight": null,
+          "privacy": "Shown on your profile. Our team reads it too.",
+          "whyWeAsk": "A short prompt helps a person understand you. Keep phone numbers and links out for now.",
+          "helper": "Keep contact details out for now. It's safer.",
+          "canHide": false,
+          "spec": {
+            "minLength": 50,
+            "maxLength": 300,
+            "checkContact": true
+          }
+        },
+        {
+          "id": "q34",
+          "prompt": "A perfect Sunday for me looks like…",
+          "type": "shortText",
+          "required": false,
+          "usage": [
+            "profile"
+          ],
+          "weight": null,
+          "privacy": "Optional. Shown on your profile.",
+          "whyWeAsk": null,
+          "helper": "Keep contact details out for now. It's safer.",
+          "canHide": false,
+          "spec": {
+            "minLength": 0,
+            "maxLength": 150,
+            "checkContact": true
+          }
+        },
+        {
+          "id": "q35",
+          "prompt": "Something about me that doesn't fit on a form…",
+          "type": "shortText",
+          "required": false,
+          "usage": [
+            "profile"
+          ],
+          "weight": null,
+          "privacy": "Optional. Shown on your profile.",
+          "whyWeAsk": null,
+          "helper": "Keep contact details out for now. It's safer.",
+          "canHide": false,
+          "spec": {
+            "minLength": 0,
+            "maxLength": 150,
+            "checkContact": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "title": "Who you'd like to meet",
+      "questions": [
+        {
+          "id": "q36",
+          "prompt": "What age range would you like to meet?",
+          "type": "rangeSlider",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile.",
+          "whyWeAsk": null,
+          "helper": "It starts near your own age when we know your birthday. You can move it.",
+          "canHide": false,
+          "spec": {
+            "min": 18,
+            "max": 70
+          }
+        },
+        {
+          "id": "q37",
+          "prompt": "How far should we look?",
+          "type": "singleSelect",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile.",
+          "whyWeAsk": null,
+          "helper": "Distance is softened if your city has few members.",
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "25",
+                "label": "Within 25 km"
+              },
+              {
+                "id": "100",
+                "label": "Within 100 km"
+              },
+              {
+                "id": "state",
+                "label": "My state"
+              },
+              {
+                "id": "india",
+                "label": "Anywhere in India"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q38",
+          "prompt": "What matters most in a partner?",
+          "type": "twoBuckets",
+          "required": true,
+          "usage": [
+            "matching"
+          ],
+          "weight": 3,
+          "privacy": "Used for matching. Not shown on your profile. Must-haves filter. Nice-to-haves add to the score.",
+          "whyWeAsk": null,
+          "helper": "Mark each quality on its own. Nice-to-haves, up to 4.",
+          "canHide": false,
+          "spec": {
+            "niceMax": 4,
+            "options": [
+              {
+                "id": "faith",
+                "label": "Same faith"
+              },
+              {
+                "id": "diet",
+                "label": "Similar diet"
+              },
+              {
+                "id": "language",
+                "label": "Shared language"
+              },
+              {
+                "id": "education",
+                "label": "Education level"
+              },
+              {
+                "id": "family",
+                "label": "Family setup"
+              },
+              {
+                "id": "relocate",
+                "label": "Willing to relocate"
+              },
+              {
+                "id": "nonsmoker",
+                "label": "Non-smoker"
+              },
+              {
+                "id": "nondrinker",
+                "label": "Non-drinker"
+              },
+              {
+                "id": "ambition",
+                "label": "Career ambition"
+              }
+            ]
+          }
+        },
+        {
+          "id": "q39",
+          "prompt": "Is there anything that's a firm no for you?",
+          "type": "multiSelectAndText",
+          "required": false,
+          "usage": [
+            "matching",
+            "reviewer"
+          ],
+          "weight": 3,
+          "privacy": "Optional. Our team reads the note. Used for matching.",
+          "whyWeAsk": null,
+          "helper": "A past marriage and having children can be firm no's. Skipping the children question, or prefer not to say, is not treated as a yes.",
+          "canHide": false,
+          "spec": {
+            "options": [
+              {
+                "id": "married",
+                "label": "Been married before"
+              },
+              {
+                "id": "children",
+                "label": "Has children"
+              },
+              {
+                "id": "smoking",
+                "label": "Smoking"
+              },
+              {
+                "id": "drinking",
+                "label": "Regular drinking"
+              },
+              {
+                "id": "nonveg",
+                "label": "Non-vegetarian"
+              },
+              {
+                "id": "relocate",
+                "label": "Not open to relocating"
+              },
+              {
+                "id": "faith",
+                "label": "Different faith"
+              }
+            ],
+            "note": {
+              "label": "Anything else?",
+              "maxLength": 100,
+              "checkContact": true
+            },
+            "presentation": "chips"
+          }
+        }
+      ]
+    }
+  ]
+}

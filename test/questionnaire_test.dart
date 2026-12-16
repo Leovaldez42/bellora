@@ -1,0 +1,95 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:bellora/config/questionnaire_config.dart';
+import 'package:bellora/format/in_date.dart';
+import 'package:bellora/questionnaire/answers.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late QuestionnaireConfig config;
+
+  setUpAll(() {
+    final file = File('assets/questionnaire/v1.json');
+    config = QuestionnaireConfig.parse(jsonDecode(file.readAsStringSync()));
+  });
+
+  test('config is 9 sections and 39 questions', () {
+    expect(config.id, 'v1');
+    expect(config.sections, hasLength(9));
+    expect(config.questions, hasLength(39));
+    expect(config.questions.map((question) => question.id).toList(), [
+      for (var number = 1; number <= 39; number++) 'q$number',
+    ]);
+    expect(
+      config.questions.where((question) => !question.required).map((q) => q.id),
+      ['q8', 'q12', 'q20', 'q23', 'q29', 'q34', 'q35', 'q39'],
+    );
+    expect(
+      config.questions.where((question) => question.canHide).map((q) => q.id),
+      ['q14', 'q15', 'q22'],
+    );
+    final firmNos = config.questions.firstWhere((question) => question.id == 'q39');
+    final options = firmNos.spec['options'];
+    expect(options, isA<List>());
+    expect(
+      [
+        for (final option in options as List)
+          if (option is Map) option['id'],
+      ],
+      containsAll(['married', 'children']),
+    );
+  });
+
+  test('resume lands on the first unanswered question', () {
+    expect(firstUnansweredIndex(config, {}), 0);
+    final answers = <String, dynamic>{
+      'q1': {'firstName': 'Ananya', 'surname': 'Iyer'},
+    };
+    expect(firstUnansweredIndex(config, answers), 1);
+    answers['q2'] = {'skipped': true};
+    expect(isAnswered(config.questions[1], answers['q2']), isFalse);
+    expect(firstUnansweredIndex(config, answers), 1);
+  });
+
+  test('optional skip counts and contact details do not', () {
+    final sunday = config.questions.firstWhere(
+      (question) => question.id == 'q34',
+    );
+    expect(isAnswered(sunday, {'skipped': true}), isTrue);
+    expect(isBlankAnswer(sunday, null), isTrue);
+    expect(
+      isAnswered(sunday, {'text': 'A quiet morning, then a long walk.'}),
+      isTrue,
+    );
+    expect(isAnswered(sunday, {'text': 'Ping me on 9876543210'}), isFalse);
+    expect(
+      invalidReason(sunday, {'text': 'Ping me on 9876543210'}),
+      contains('safer'),
+    );
+  });
+
+  test('age is a calendar age', () {
+    expect(ageOn(DateTime(2008, 12, 16), DateTime(2026, 12, 16)), 18);
+    expect(ageOn(DateTime(2008, 12, 17), DateTime(2026, 12, 16)), 17);
+    expect(
+      isUnder18Answer({'date': '2008-12-17'}, DateTime(2026, 12, 16)),
+      isTrue,
+    );
+    expect(
+      isUnder18Answer({'date': '2008-12-16'}, DateTime(2026, 12, 16)),
+      isFalse,
+    );
+  });
+
+  test('age range starts near the birthday on file', () {
+    final range = config.questions.firstWhere(
+      (question) => question.id == 'q36',
+    );
+    final seeded = seedAgeRange(range, {
+      'q2': {'date': '1996-06-01'},
+    }, DateTime(2026, 12, 16));
+    expect(seeded['min'], 27);
+    expect(seeded['max'], 35);
+  });
+}

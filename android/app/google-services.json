@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "365265548195",
+    "project_id": "bellora-match",
+    "storage_bucket": "bellora-match.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:365265548195:android:73fc051a03cec013c76016",
+        "android_client_info": {
+          "package_name": "app.bellora.bellora"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "365265548195-7e07evs984i75457ogkvm1es19au71qo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.bellora.bellora",
+            "certificate_hash": "6413ee0e08bcf8c43d5ec6d2a83a33df971719ba"
+          }
+        },
+        {
+          "client_id": "365265548195-69ogo2o1ri1pp2mgd58uio7dah4m5ale.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB06LXqiPWeMg7Md-qz0NcAJcMek7lSa34"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "365265548195-69ogo2o1ri1pp2mgd58uio7dah4m5ale.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "365265548195-44j97g2c6s4ktq6firt4bhldf916cqpc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "app.bellora.bellora"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

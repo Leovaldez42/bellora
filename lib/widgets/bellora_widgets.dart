@@ -1,0 +1,294 @@
+import 'dart:math' as math;
+
+import 'package:bellora/theme/bellora_colors.dart';
+import 'package:bellora/theme/bellora_spacing.dart';
+import 'package:material_ui/material_ui.dart';
+
+class BelloraWordmark extends StatelessWidget {
+  const BelloraWordmark({super.key, this.size = 32});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    return Semantics(
+      header: true,
+      label: 'Bellora',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Bellora',
+            style: TextStyle(
+              fontFamily: 'Playfair Display',
+              fontWeight: FontWeight.w400,
+              fontSize: size,
+              height: 1.15,
+              letterSpacing: size * 0.04,
+              color: colors.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const GoldRule(width: 56),
+        ],
+      ),
+    );
+  }
+}
+
+class GoldRule extends StatelessWidget {
+  const GoldRule({super.key, this.width = 56});
+
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Container(
+        width: width,
+        height: 1,
+        color: BelloraColors.of(context).gold,
+      ),
+    );
+  }
+}
+
+class GoldDiamond extends StatelessWidget {
+  const GoldDiamond({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Transform.rotate(
+        angle: math.pi / 4,
+        child: Container(
+          width: 7,
+          height: 7,
+          decoration: BoxDecoration(
+            border: Border.all(color: BelloraColors.of(context).gold, width: 1),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class BelloraPrimaryButton extends StatelessWidget {
+  const BelloraPrimaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: BelloraSpacing.buttonHeight,
+      child: FilledButton(onPressed: onPressed, child: Text(label)),
+    );
+  }
+}
+
+class BelloraSecondaryButton extends StatelessWidget {
+  const BelloraSecondaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: BelloraSpacing.buttonHeight,
+      child: OutlinedButton(onPressed: onPressed, child: Text(label)),
+    );
+  }
+}
+
+class SmallCapsLabel extends StatelessWidget {
+  const SmallCapsLabel({super.key, required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      label.toUpperCase(),
+      style: TextStyle(
+        fontFamily: 'DM Sans',
+        fontSize: 12,
+        height: 16 / 12,
+        letterSpacing: 1.4,
+        fontWeight: FontWeight.w500,
+        color: BelloraColors.of(context).goldText,
+      ),
+    );
+  }
+}
+
+class EmptyState extends StatelessWidget {
+  const EmptyState({
+    super.key,
+    required this.title,
+    required this.body,
+    this.label,
+  });
+
+  final String title;
+  final String body;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (label == null)
+          const GoldDiamond()
+        else
+          Row(
+            children: [
+              const GoldDiamond(),
+              const SizedBox(width: BelloraSpacing.xs),
+              SmallCapsLabel(label: label!),
+            ],
+          ),
+        const SizedBox(height: BelloraSpacing.md),
+        Text(title, style: text.headlineMedium),
+        const SizedBox(height: BelloraSpacing.sm),
+        Text(
+          body,
+          style: text.bodyLarge?.copyWith(color: colors.textSecondary),
+        ),
+      ],
+    );
+  }
+}
+
+class QuietPanel extends StatelessWidget {
+  const QuietPanel({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(BelloraSpacing.radiusCard),
+        border: Border.all(color: colors.hairline),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(BelloraSpacing.screen),
+        child: child,
+      ),
+    );
+  }
+}
+
+class BelloraPage extends StatelessWidget {
+  const BelloraPage({super.key, required this.child, this.footer, this.onBack});
+
+  final Widget child;
+  final Widget? footer;
+  final VoidCallback? onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: BelloraSpacing.maxWidth,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: BelloraSpacing.screen,
+              ),
+              child: Column(
+                children: [
+                  if (onBack != null)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: IconButton(
+                        onPressed: onBack,
+                        tooltip: 'Back',
+                        icon: const Icon(Icons.arrow_back),
+                      ),
+                    ),
+                  Expanded(child: child),
+                  if (footer != null) ...[
+                    const SizedBox(height: BelloraSpacing.sm),
+                    footer!,
+                    const SizedBox(height: BelloraSpacing.sm),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class PrivacyLine extends StatelessWidget {
+  const PrivacyLine({super.key, required this.label, required this.icon});
+
+  final String label;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 18, color: colors.goldText),
+        const SizedBox(width: BelloraSpacing.xs),
+        Expanded(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colors.textSecondary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+void showSavedDialog(BuildContext context, VoidCallback onHome) {
+  showDialog<void>(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: const Text('Saved'),
+        content: const Text("You can finish later; we'll keep your place."),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              onHome();
+            },
+            child: const Text('Back to home'),
+          ),
+        ],
+      );
+    },
+  );
+}

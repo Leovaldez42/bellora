@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>365265548195-44j97g2c6s4ktq6firt4bhldf916cqpc.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.365265548195-44j97g2c6s4ktq6firt4bhldf916cqpc</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>365265548195-7e07evs984i75457ogkvm1es19au71qo.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyC4nNv8o1qsXncwrGT2SWEoPd8qw2nOD38</string>
+	<key>GCM_SENDER_ID</key>
+	<string>365265548195</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>app.bellora.bellora</string>
+	<key>PROJECT_ID</key>
+	<string>bellora-match</string>
+	<key>STORAGE_BUCKET</key>
+	<string>bellora-match.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:365265548195:ios:ad361957589eedc0c76016</string>
+</dict>
+</plist>
