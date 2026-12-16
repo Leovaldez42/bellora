@@ -368,7 +368,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ],
         PrivacyLine(
           label: question.privacy,
-          icon: question.usage.contains('profile')
+          icon:
+              question.usage.contains('profile') &&
+                  !question.privacy.contains('only for our team')
               ? Icons.visibility_outlined
               : Icons.lock_outline,
         ),
@@ -466,8 +468,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     } catch (_) {
       if (mounted) {
         setState(
-          () => _error =
-              'Could not send the application. Check the connection and try again.',
+          () => _error = 'Could not send the application. Check the connection and try again.',
         );
       }
     } finally {
@@ -489,9 +490,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
             padding: const EdgeInsets.only(bottom: BelloraSpacing.sm),
             child: Text(
               _error!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: BelloraColors.of(context).error,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: BelloraColors.of(context).error),
             ),
           ),
         BelloraPrimaryButton(
@@ -520,8 +520,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     if (missing > 0) {
       message = '$missing required answers are still open.';
     } else if (!signedIn) {
-      message =
-          'Every required answer is on this phone. Sign in with Google to send the application.';
+      message = 'Every required answer is on this phone. Sign in with Google to send the application.';
     } else if (sent) {
       message = 'Sent. Bellora has your application.';
     } else {

@@ -107,8 +107,7 @@ bool isAnswered(Question question, Object? raw) {
       final nice = stringList(map['nice']);
       final mustMax = _specInt(question, 'mustMax');
       final niceMax = _specInt(question, 'niceMax') ?? 4;
-      if ((mustMax != null && must.length > mustMax) ||
-          nice.length > niceMax) {
+      if ((mustMax != null && must.length > mustMax) || nice.length > niceMax) {
         return false;
       }
       if (must.toSet().intersection(nice.toSet()).isNotEmpty) return false;

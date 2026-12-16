@@ -1,16 +1,16 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 
 class DefaultFirebaseOptions {
-  static const googleServerClientId = "365265548195-69ogo2o1ri1pp2mgd58uio7dah4m5ale.apps.googleusercontent.com";
+  static const googleServerClientId =
+      "365265548195-69ogo2o1ri1pp2mgd58uio7dah4m5ale.apps.googleusercontent.com";
 
   static FirebaseOptions get currentPlatform {
     return switch (defaultTargetPlatform) {
       TargetPlatform.android => android,
       TargetPlatform.iOS => ios,
-      _ => throw UnsupportedError(
-        'Firebase is set up for iPhone and Android.',
-      ),
+      _ => throw UnsupportedError('Firebase is set up for iPhone and Android.'),
     };
   }
 

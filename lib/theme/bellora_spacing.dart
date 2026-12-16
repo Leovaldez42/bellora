@@ -7,7 +7,8 @@ abstract final class BelloraSpacing {
   static const double lg = 24;
   static const double xl = 32;
   static const double xxl = 48;
-  static const double screen = 20;
+  static const double screen = 24;
+  static const double optionGap = 10;
   static const double maxWidth = 560;
   static const double radiusChip = 8;
   static const double radiusControl = 12;

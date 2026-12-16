@@ -181,7 +181,7 @@ class _QuestionFieldsState extends State<QuestionFields> {
           context: context,
           locale: const Locale('en', 'IN'),
           initialDate:
-              date ?? DateTime(today.year - 28, today.month, today.day),
+              date ?? DateTime(today.year - 25, today.month, today.day),
           firstDate: DateTime(1920),
           lastDate: today,
           helpText: 'When is your birthday?',
@@ -452,7 +452,6 @@ class _QuestionFieldsState extends State<QuestionFields> {
     final cm = selected
         ? (_value['cm'] as num).toInt().clamp(min, max)
         : ((min + max) / 2).round();
-    final colors = BelloraColors.of(context);
     final shown = unit == 'ft' ? _feet(cm) : '$cm cm';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -474,7 +473,7 @@ class _QuestionFieldsState extends State<QuestionFields> {
           },
         ),
         Wrap(
-          spacing: 8,
+          spacing: BelloraSpacing.optionGap,
           children: [
             TextButton(
               onPressed: () {
@@ -493,11 +492,6 @@ class _QuestionFieldsState extends State<QuestionFields> {
               child: Text(unit == 'ft' ? 'Feet · selected' : 'Feet'),
             ),
           ],
-        ),
-        Text(
-          'This one is optional. Next skips it if you leave the slider alone.',
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: colors.textSecondary),
         ),
       ],
     );
@@ -738,7 +732,7 @@ class _QuestionFieldsState extends State<QuestionFields> {
     final inMust = must.contains(id);
     final inNice = nice.contains(id);
     return Padding(
-      padding: const EdgeInsets.only(bottom: BelloraSpacing.xs),
+      padding: const EdgeInsets.only(bottom: BelloraSpacing.optionGap),
       child: Row(
         children: [
           Expanded(
@@ -748,24 +742,16 @@ class _QuestionFieldsState extends State<QuestionFields> {
             label: 'Must',
             selected: inMust,
             enabled: mustMax == null || inMust || must.length < mustMax,
-            onTap: () => _setBucket(
-              id,
-              'must',
-              mustMax: mustMax,
-              niceMax: niceMax,
-            ),
+            onTap: () =>
+                _setBucket(id, 'must', mustMax: mustMax, niceMax: niceMax),
           ),
           const SizedBox(width: BelloraSpacing.xs),
           _bucketChoice(
             label: 'Nice',
             selected: inNice,
             enabled: inNice || nice.length < niceMax,
-            onTap: () => _setBucket(
-              id,
-              'nice',
-              mustMax: mustMax,
-              niceMax: niceMax,
-            ),
+            onTap: () =>
+                _setBucket(id, 'nice', mustMax: mustMax, niceMax: niceMax),
           ),
         ],
       ),
@@ -784,12 +770,9 @@ class _QuestionFieldsState extends State<QuestionFields> {
       width: 72,
       height: BelloraSpacing.minTarget,
       child: Material(
-        color: selected ? colors.accentTint : colors.surface,
+        color: selected ? colors.accentTint : colors.surfaceWarm,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(BelloraSpacing.radiusControl),
-          side: BorderSide(
-            color: selected ? colors.accentBorder : colors.hairline,
-          ),
         ),
         child: InkWell(
           onTap: enabled ? onTap : null,
@@ -859,14 +842,11 @@ class _QuestionFieldsState extends State<QuestionFields> {
   }) {
     final colors = BelloraColors.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: BelloraSpacing.xs),
+      padding: const EdgeInsets.only(bottom: BelloraSpacing.optionGap),
       child: Material(
-        color: selected ? colors.accentTint : colors.surface,
+        color: selected ? colors.accentTint : colors.surfaceWarm,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(BelloraSpacing.radiusControl),
-          side: BorderSide(
-            color: selected ? colors.accentBorder : colors.hairline,
-          ),
         ),
         child: InkWell(
           onTap: onTap,

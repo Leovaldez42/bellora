@@ -5,7 +5,7 @@ import 'package:bellora/theme/bellora_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BelloraWordmark extends StatelessWidget {
-  const BelloraWordmark({super.key, this.size = 32});
+  const BelloraWordmark({super.key, this.size = 30});
 
   final double size;
 
@@ -59,14 +59,26 @@ class GoldDiamond extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Transform.rotate(
-        angle: math.pi / 4,
-        child: Container(
-          width: 7,
-          height: 7,
-          decoration: BoxDecoration(
-            border: Border.all(color: BelloraColors.of(context).gold, width: 1),
+    return Align(
+      alignment: Alignment.centerLeft,
+      widthFactor: 1,
+      heightFactor: 1,
+      child: SizedBox(
+        width: 12,
+        height: 12,
+        child: Center(
+          child: Transform.rotate(
+            angle: math.pi / 4,
+            child: Container(
+              width: 7,
+              height: 7,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: BelloraColors.of(context).gold,
+                  width: 1,
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -127,7 +139,7 @@ class SmallCapsLabel extends StatelessWidget {
         fontFamily: 'DM Sans',
         fontSize: 12,
         height: 16 / 12,
-        letterSpacing: 1.4,
+        letterSpacing: 1.2,
         fontWeight: FontWeight.w500,
         color: BelloraColors.of(context).goldText,
       ),
@@ -186,9 +198,8 @@ class QuietPanel extends StatelessWidget {
     final colors = BelloraColors.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surface,
+        color: colors.surfaceWarm,
         borderRadius: BorderRadius.circular(BelloraSpacing.radiusCard),
-        border: Border.all(color: colors.hairline),
       ),
       child: Padding(
         padding: const EdgeInsets.all(BelloraSpacing.screen),

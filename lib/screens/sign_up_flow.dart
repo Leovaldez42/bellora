@@ -8,6 +8,9 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Email codes are not sent yet. Google is the only way to create an account.
+const emailSignUpEnabled = false;
+
 bool looksLikeEmail(String value) {
   return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value.trim());
 }
@@ -59,9 +62,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       context.go(consentPath);
     } catch (_) {
       if (!mounted) return;
-      setState(
-        () => _error = 'Google sign-in did not finish. Try again.',
-      );
+      setState(() => _error = 'Google sign-in did not finish. Try again.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -73,20 +74,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final colors = BelloraColors.of(context);
     return BelloraPage(
       onBack: () => context.go(welcomePath),
-      footer: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          BelloraPrimaryButton(
-            label: 'Continue with email',
-            onPressed: _continueEmail,
-          ),
-          const SizedBox(height: BelloraSpacing.sm),
-          BelloraSecondaryButton(
-            label: _busy ? 'Opening Google…' : 'Continue with Google',
-            onPressed: _busy ? null : _google,
-          ),
-        ],
-      ),
+      footer: emailSignUpEnabled
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                BelloraPrimaryButton(
+                  label: 'Continue with email',
+                  onPressed: _continueEmail,
+                ),
+                const SizedBox(height: BelloraSpacing.sm),
+                BelloraSecondaryButton(
+                  label: _busy ? 'Opening Google…' : 'Continue with Google',
+                  onPressed: _busy ? null : _google,
+                ),
+              ],
+            )
+          : BelloraPrimaryButton(
+              label: _busy ? 'Opening Google…' : 'Continue with Google',
+              onPressed: _busy ? null : _google,
+            ),
       child: ListView(
         children: [
           const SizedBox(height: BelloraSpacing.md),
@@ -99,22 +105,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
             'Continue with Google to send your application. A phone number is not asked here.',
             style: text.bodyLarge?.copyWith(color: colors.textSecondary),
           ),
-          const SizedBox(height: BelloraSpacing.lg),
-          TextField(
-            controller: _email,
-            keyboardType: TextInputType.emailAddress,
-            autocorrect: false,
-            decoration: const InputDecoration(labelText: 'Email'),
-            onChanged: (_) {
-              if (_error != null) setState(() => _error = null);
-            },
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: BelloraSpacing.xs),
-            Text(
-              _error!,
-              style: text.bodyMedium?.copyWith(color: colors.error),
+          if (emailSignUpEnabled) ...[
+            const SizedBox(height: BelloraSpacing.lg),
+            TextField(
+              controller: _email,
+              keyboardType: TextInputType.emailAddress,
+              autocorrect: false,
+              decoration: const InputDecoration(labelText: 'Email'),
+              onChanged: (_) {
+                if (_error != null) setState(() => _error = null);
+              },
             ),
+            if (_error != null) ...[
+              const SizedBox(height: BelloraSpacing.xs),
+              Text(
+                _error!,
+                style: text.bodyMedium?.copyWith(color: colors.error),
+              ),
+            ],
           ],
           const SizedBox(height: BelloraSpacing.md),
           Wrap(
@@ -245,9 +253,7 @@ class _ConsentScreenState extends State<ConsentScreen> {
           Text('Before we begin', style: text.headlineLarge),
           const SizedBox(height: BelloraSpacing.sm),
           Text(
-            email == null
-                ? 'Signed in with Google.'
-                : 'Signing up as $email.',
+            email == null ? 'Signed in with Google.' : 'Signing up as $email.',
             style: text.bodyLarge?.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(height: BelloraSpacing.md),
@@ -299,7 +305,11 @@ class _ConsentScreenState extends State<ConsentScreen> {
             controlAffinity: ListTileControlAffinity.leading,
           ),
           TextButton(
-            onPressed: () => context.go(underagePath),
+            onPressed: () async {
+              await widget.controller.clearForUnderage();
+              if (!context.mounted) return;
+              context.go(underagePath);
+            },
             child: const Text("I'm under 18"),
           ),
           Wrap(

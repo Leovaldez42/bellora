@@ -76,6 +76,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = BelloraColors.of(context);
+    final pageHeight = 220 * MediaQuery.textScalerOf(context).scale(1);
     return Scaffold(
       body: SafeArea(
         child: Align(
@@ -84,118 +85,96 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             constraints: const BoxConstraints(
               maxWidth: BelloraSpacing.maxWidth,
             ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const BelloraWordmark(),
-                  const SizedBox(height: BelloraSpacing.md),
-                  Text(
-                    'Meet someone worth meeting.',
-                    style: text.bodyLarge?.copyWith(
-                      color: colors.textSecondary,
-                    ),
-                  ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final pageHeight = (constraints.maxHeight - 160).clamp(
-                          96.0,
-                          220.0,
-                        );
-                        return Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SizedBox(
-                              height: pageHeight,
-                              child: PageView(
-                                controller: _controller,
-                                onPageChanged: (page) =>
-                                    setState(() => _page = page),
-                                children: [
-                                  for (final panel in _panels)
-                                    Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          panel.$1,
-                                          style: text.headlineLarge,
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        const SizedBox(
-                                          height: BelloraSpacing.sm,
-                                        ),
-                                        Text(
-                                          panel.$2,
-                                          style: text.bodyLarge,
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ],
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: BelloraSpacing.md),
-                            Semantics(
-                              label: 'Panel ${_page + 1} of ${_panels.length}',
-                              child: Row(
-                                children: [
-                                  for (var i = 0; i < _panels.length; i++)
-                                    Expanded(
-                                      child: Padding(
-                                        padding: EdgeInsets.only(
-                                          right: i == _panels.length - 1
-                                              ? 0
-                                              : 6,
-                                        ),
-                                        child: Container(
-                                          height: 2,
-                                          color: i <= _page
-                                              ? colors.gold
-                                              : colors.hairline,
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: BelloraSpacing.lg),
-                            BelloraPrimaryButton(
-                              label: 'Get started',
-                              onPressed: () => context.go(signUpPath),
-                            ),
-                            const SizedBox(height: BelloraSpacing.sm),
-                            BelloraSecondaryButton(
-                              label: 'I already have an account',
-                              onPressed: () =>
-                                  context.go('$signUpPath?mode=sign-in'),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                  Center(
-                    child: TextButton(
-                      onPressed: () => context.push(whyPath),
-                      child: const Text('Why Bellora asks personal questions'),
-                    ),
-                  ),
-                  Center(
-                    child: TextButton(
-                      onPressed: () => context.push(founderPath),
-                      child: const Text('A note from the founder'),
-                    ),
-                  ),
-                  Text(
-                    'No ads. No selling data. Ever.',
-                    style: text.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                BelloraSpacing.screen,
+                24,
+                BelloraSpacing.screen,
+                12,
               ),
+              children: [
+                const BelloraWordmark(),
+                const SizedBox(height: BelloraSpacing.md),
+                Text(
+                  'Meet someone worth meeting.',
+                  style: text.bodyLarge?.copyWith(color: colors.textSecondary),
+                ),
+                const SizedBox(height: BelloraSpacing.lg),
+                SizedBox(
+                  height: pageHeight,
+                  child: PageView(
+                    controller: _controller,
+                    onPageChanged: (page) => setState(() => _page = page),
+                    children: [
+                      for (final panel in _panels)
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              Text(
+                                panel.$1,
+                                style: text.headlineLarge,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: BelloraSpacing.sm),
+                              Text(
+                                panel.$2,
+                                style: text.bodyLarge,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: BelloraSpacing.md),
+                Semantics(
+                  label: 'Panel ${_page + 1} of ${_panels.length}',
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < _panels.length; i++)
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              right: i == _panels.length - 1 ? 0 : 6,
+                            ),
+                            child: Container(
+                              height: 2,
+                              color: i <= _page ? colors.gold : colors.hairline,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: BelloraSpacing.lg),
+                BelloraPrimaryButton(
+                  label: 'Get started',
+                  onPressed: () => context.go(signUpPath),
+                ),
+                const SizedBox(height: BelloraSpacing.sm),
+                BelloraSecondaryButton(
+                  label: 'I already have an account',
+                  onPressed: () => context.go('$signUpPath?mode=sign-in'),
+                ),
+                Center(
+                  child: TextButton(
+                    onPressed: () => context.push(whyPath),
+                    child: const Text('Why Bellora asks personal questions'),
+                  ),
+                ),
+                Center(
+                  child: TextButton(
+                    onPressed: () => context.push(founderPath),
+                    child: const Text('A note from the founder'),
+                  ),
+                ),
+                Text(
+                  'No ads. No selling data. Ever.',
+                  style: text.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
           ),
         ),
@@ -225,8 +204,7 @@ class FounderNoteScreen extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: colors.hairline),
-                color: colors.surface,
+                color: colors.surfaceWarm,
               ),
               child: Text(
                 'B',

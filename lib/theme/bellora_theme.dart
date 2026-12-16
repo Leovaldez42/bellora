@@ -89,7 +89,6 @@ ThemeData buildBelloraTheme(Brightness brightness) {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(BelloraSpacing.radiusCard),
-        side: BorderSide(color: colors.hairline),
       ),
     ),
     dividerTheme: DividerThemeData(
@@ -101,9 +100,9 @@ ThemeData buildBelloraTheme(Brightness brightness) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: colors.accent,
-        backgroundColor: transparent,
+        backgroundColor: colors.surfaceWarm,
         minimumSize: const Size(64, BelloraSpacing.buttonHeight),
-        side: BorderSide(color: colors.accentBorder),
+        side: BorderSide.none,
         shape: RoundedRectangleBorder(borderRadius: controlRadius),
         textStyle: const TextStyle(
           fontFamily: 'DM Sans',
@@ -127,12 +126,12 @@ ThemeData buildBelloraTheme(Brightness brightness) {
     ),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
-      fillColor: colors.surface,
+      fillColor: colors.surfaceWarm,
       hintStyle: text.bodyLarge?.copyWith(color: colors.textSecondary),
       errorStyle: text.bodySmall?.copyWith(color: colors.error),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      border: _outline(colors.controlOutline),
-      enabledBorder: _outline(colors.controlOutline),
+      border: _outline(colors.hairline),
+      enabledBorder: _outline(colors.hairline),
       focusedBorder: _outline(colors.accent, 2),
       errorBorder: _outline(colors.error),
       focusedErrorBorder: _outline(colors.error, 2),
@@ -177,7 +176,6 @@ ThemeData buildBelloraTheme(Brightness brightness) {
       surfaceTintColor: transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(BelloraSpacing.radiusCard),
-        side: BorderSide(color: colors.hairline),
       ),
     ),
     sliderTheme: SliderThemeData(
@@ -194,10 +192,10 @@ ThemeData buildBelloraTheme(Brightness brightness) {
       circularTrackColor: colors.hairline,
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: colors.surface,
+      backgroundColor: colors.surfaceWarm,
       selectedColor: colors.accentTint,
       disabledColor: colors.surfaceWarm,
-      side: BorderSide(color: colors.hairline),
+      side: BorderSide.none,
       labelStyle: text.bodyMedium,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       shape: RoundedRectangleBorder(
@@ -248,7 +246,7 @@ TextTheme _textTheme(BelloraColors colors) {
   TextStyle serif(double size, double line) {
     return TextStyle(
       fontFamily: 'Playfair Display',
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w400,
       fontSize: size,
       height: line / size,
       color: colors.text,
@@ -266,11 +264,11 @@ TextTheme _textTheme(BelloraColors colors) {
   }
 
   return TextTheme(
-    displayLarge: serif(32, 40),
+    displayLarge: serif(28, 36),
     headlineLarge: serif(28, 36),
-    headlineMedium: serif(22, 30),
-    titleLarge: sans(18, 26, FontWeight.w600),
-    bodyLarge: sans(16, 24, FontWeight.w400),
+    headlineMedium: serif(24, 32),
+    titleLarge: sans(17, 24, FontWeight.w500),
+    bodyLarge: sans(16, 26, FontWeight.w400),
     bodyMedium: sans(14, 20, FontWeight.w400),
     bodySmall: sans(12, 16, FontWeight.w400),
     labelLarge: sans(16, 20, FontWeight.w500),
@@ -302,12 +300,7 @@ ButtonStyle _primaryStyle(BelloraColors colors) {
       if (states.contains(WidgetState.disabled)) return colors.textSecondary;
       return colors.accent;
     }),
-    side: WidgetStateProperty.resolveWith((states) {
-      if (states.contains(WidgetState.disabled)) {
-        return BorderSide(color: colors.hairline);
-      }
-      return BorderSide(color: colors.accentBorder);
-    }),
+    side: const WidgetStatePropertyAll(BorderSide.none),
     textStyle: const WidgetStatePropertyAll(
       TextStyle(
         fontFamily: 'DM Sans',

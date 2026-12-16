@@ -16,7 +16,10 @@ class ApplicationStore {
   }
 
   Future<void> delete(String uid) {
-    return FirebaseFirestore.instance.collection('applications').doc(uid).delete();
+    return FirebaseFirestore.instance
+        .collection('applications')
+        .doc(uid)
+        .delete();
   }
 }
 

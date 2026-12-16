@@ -1,6 +1,8 @@
 # Bellora
 
-Android member app for Bellora: curated introductions, no swiping. This folder is a local preview. It does not create an account, talk to a server, or take payment.
+Member app for Bellora: a waitlist for curated introductions, with no swiping and no ads.
+
+Sign in with Google. Submitting an application writes it to Firestore at `applications/{uid}` in the `bellora-match` project. Email codes are not sent yet, so that path is hidden. The app does not take payment.
 
 ## Run
 
@@ -10,7 +12,7 @@ flutter pub get
 flutter run
 ```
 
-Use an Android device or emulator. `flutter devices` lists what this machine can see.
+`flutter devices` lists phones and simulators. Google sign-in on the iOS 18.4 simulator can fail in Safari; 18.2 works.
 
 The Android build uses Gradle 9.5, which cannot run on Java 27. On this Mac, Flutter is pointed at Homebrew OpenJDK 21:
 
@@ -18,14 +20,18 @@ The Android build uses Gradle 9.5, which cannot run on Java 27. On this Mac, Flu
 flutter config --jdk-dir=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 ```
 
+Android config is `android/app/google-services.json`. iOS config is `ios/Runner/GoogleService-Info.plist`. The bundle id is `app.bellora.bellora`.
+
 ## What you can walk through
 
-- Welcome, founder note (portrait and words still to come), and why personal questions are asked
-- Sign-up shells for email code and Google. Nothing is sent
-- Age and consent checkboxes. Under 18 clears what was entered on this phone
-- The 39-question application, rendered from `assets/questionnaire/v1.json`, with a draft kept on the phone
-- Home, Chats, and Profile. Introductions and chats are empty on purpose
+- Welcome, a founder note that is still a placeholder, and why personal questions are asked
+- Sign up with Google, then age and consent. Under 18 clears what was entered
+- The 39-question application from `assets/questionnaire/v1.json`
+- Home, which says Bellora is waitlisting. Chats stay closed until introductions start
+- Settings: appearance, sign out, and delete account. Signing out clears the application on that phone
 
 Appearance can follow the phone, or be set to light or dark.
 
 Fonts are Playfair Display and DM Sans, bundled under `assets/fonts/` (SIL Open Font License). The app does not download them at runtime.
+
+The founder note, terms, and privacy notice are placeholders until the real text is written. A named contact for grievances is not published yet.

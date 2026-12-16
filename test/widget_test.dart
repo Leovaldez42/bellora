@@ -1,7 +1,9 @@
 import 'package:bellora/app.dart';
+import 'package:bellora/screens/welcome_flow.dart';
 import 'package:bellora/state/app_controller.dart';
 import 'package:bellora/storage/local_store.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -14,8 +16,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('No swiping.'), findsOneWidget);
-    expect(find.text('No ads. No selling data. Ever.'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(WelcomeScreen),
+        matching: find.text('No ads. No selling data. Ever.'),
+      ),
+      findsOneWidget,
+    );
 
+    await tester.drag(find.byType(ListView), const Offset(0, 600));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
     expect(find.text('Create your account'), findsOneWidget);

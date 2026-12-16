@@ -29,16 +29,18 @@ void main() {
       config.questions.where((question) => question.canHide).map((q) => q.id),
       ['q14', 'q15', 'q22'],
     );
-    final firmNos = config.questions.firstWhere((question) => question.id == 'q39');
+    final firmNos = config.questions.firstWhere(
+      (question) => question.id == 'q39',
+    );
     final options = firmNos.spec['options'];
     expect(options, isA<List>());
-    expect(
-      [
-        for (final option in options as List)
-          if (option is Map) option['id'],
-      ],
-      containsAll(['married', 'children']),
-    );
+    final ids = [
+      for (final option in options as List)
+        if (option is Map) option['id'],
+    ];
+    expect(ids, isNot(contains('married')));
+    expect(ids, isNot(contains('children')));
+    expect(ids, contains('smoking'));
   });
 
   test('resume lands on the first unanswered question', () {

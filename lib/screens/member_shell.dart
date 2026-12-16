@@ -28,35 +28,27 @@ class ShellScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: colors.bg,
       body: child,
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: colors.hairline)),
-        ),
-        child: NavigationBar(
-          selectedIndex: index,
-          backgroundColor: colors.surface,
-          surfaceTintColor: const Color(0x00000000),
-          indicatorColor: colors.accentTint,
-          elevation: 0,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.chat_bubble_outline),
-              label: 'Chats',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              label: 'Profile',
-            ),
-          ],
-          onDestinationSelected: (value) {
-            context.go(const [homePath, chatsPath, profilePath][value]);
-          },
-        ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        backgroundColor: colors.surface,
+        surfaceTintColor: const Color(0x00000000),
+        indicatorColor: colors.accentTint,
+        elevation: 0,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+          NavigationDestination(
+            icon: Icon(Icons.chat_bubble_outline),
+            label: 'Chats',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            label: 'Profile',
+          ),
+        ],
+        onDestinationSelected: (value) {
+          context.go(const [homePath, chatsPath, profilePath][value]);
+        },
       ),
     );
   }
@@ -82,9 +74,14 @@ class HomeScreen extends StatelessWidget {
                 maxWidth: BelloraSpacing.maxWidth,
               ),
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                padding: EdgeInsets.fromLTRB(
+                  BelloraSpacing.screen,
+                  24,
+                  BelloraSpacing.screen,
+                  32 + MediaQuery.paddingOf(context).bottom,
+                ),
                 children: [
-                  const BelloraWordmark(size: 28),
+                  const BelloraWordmark(size: 30),
                   const SizedBox(height: BelloraSpacing.xl),
                   EmptyState(
                     label: 'Waitlist',
@@ -129,7 +126,8 @@ class HomeScreen extends StatelessWidget {
       body = 'Your application was sent. Photos and a selfie come later.';
       action = 'Review answers';
     } else if (complete) {
-      body = 'Your application is ready to send. That is what joins the waitlist.';
+      body =
+          'Your application is ready to send. That is what joins the waitlist.';
       action = 'Review answers';
     } else {
       body =
@@ -180,7 +178,12 @@ class ChatsScreen extends StatelessWidget {
               maxWidth: BelloraSpacing.maxWidth,
             ),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+              padding: EdgeInsets.fromLTRB(
+                BelloraSpacing.screen,
+                24,
+                BelloraSpacing.screen,
+                32 + MediaQuery.paddingOf(context).bottom,
+              ),
               children: [
                 Text('Chats', style: Theme.of(context).textTheme.headlineLarge),
                 const SizedBox(height: BelloraSpacing.xl),
@@ -222,7 +225,12 @@ class ProfileScreen extends StatelessWidget {
                 maxWidth: BelloraSpacing.maxWidth,
               ),
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                padding: EdgeInsets.fromLTRB(
+                  BelloraSpacing.screen,
+                  24,
+                  BelloraSpacing.screen,
+                  32 + MediaQuery.paddingOf(context).bottom,
+                ),
                 children: [
                   Text(name, style: text.headlineLarge),
                   const SizedBox(height: BelloraSpacing.xs),
@@ -264,16 +272,17 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _row(BuildContext context, String label, VoidCallback onTap) {
-    final colors = BelloraColors.of(context);
     return InkWell(
       onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: BelloraSpacing.minTarget),
-        alignment: Alignment.centerLeft,
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: colors.hairline)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Container(
+          constraints: const BoxConstraints(
+            minHeight: BelloraSpacing.minTarget,
+          ),
+          alignment: Alignment.centerLeft,
+          child: Text(label, style: Theme.of(context).textTheme.bodyLarge),
         ),
-        child: Text(label, style: Theme.of(context).textTheme.bodyLarge),
       ),
     );
   }
@@ -285,7 +294,7 @@ class ProfileScreen extends StatelessWidget {
         return AlertDialog(
           title: const Text('Sign out'),
           content: const Text(
-            'Sign out of this phone? Your saved answers stay on this phone.',
+            'Sign out of this phone? The application on this phone is cleared.',
           ),
           actions: [
             TextButton(
@@ -331,9 +340,8 @@ class SettingsScreen extends StatelessWidget {
               if (controller.session?.email != null) ...[
                 Text(
                   controller.session!.email!,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: colors.textSecondary,
-                  ),
+                  style: Theme.of(context).textTheme.bodyLarge
+                      ?.copyWith(color: colors.textSecondary),
                 ),
                 const SizedBox(height: BelloraSpacing.lg),
               ],
@@ -350,27 +358,28 @@ class SettingsScreen extends StatelessWidget {
                     PopupMenuItem(value: ThemeMode.dark, child: Text('Dark')),
                   ];
                 },
-                child: Container(
-                  constraints: const BoxConstraints(
-                    minHeight: BelloraSpacing.minTarget,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border(bottom: BorderSide(color: colors.hairline)),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Appearance',
-                          style: Theme.of(context).textTheme.bodyLarge,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minHeight: BelloraSpacing.minTarget,
+                    ),
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Appearance',
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
                         ),
-                      ),
-                      Text(
-                        _themeLabel(mode),
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: colors.textSecondary),
-                      ),
-                    ],
+                        Text(
+                          _themeLabel(mode),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: colors.textSecondary),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -413,16 +422,17 @@ class SettingsScreen extends StatelessWidget {
     final colors = BelloraColors.of(context);
     return InkWell(
       onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: BelloraSpacing.minTarget),
-        alignment: Alignment.centerLeft,
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: colors.hairline)),
-        ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            color: danger ? colors.error : null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Container(
+          constraints: const BoxConstraints(
+            minHeight: BelloraSpacing.minTarget,
+          ),
+          alignment: Alignment.centerLeft,
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodyLarge
+                ?.copyWith(color: danger ? colors.error : null),
           ),
         ),
       ),
@@ -436,7 +446,7 @@ class SettingsScreen extends StatelessWidget {
         return AlertDialog(
           title: const Text('Sign out'),
           content: const Text(
-            'Sign out of this phone? Your saved answers stay on this phone.',
+            'Sign out of this phone? The application on this phone is cleared.',
           ),
           actions: [
             TextButton(

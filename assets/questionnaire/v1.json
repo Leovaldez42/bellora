@@ -616,8 +616,8 @@
             "matching"
           ],
           "weight": null,
-          "privacy": "Shown on your profile. Someone else can set a past marriage as a firm no.",
-          "whyWeAsk": "We ask so nobody is surprised later. A past marriage can be a firm no for someone else.",
+          "privacy": "Shown on your profile. A past marriage is not a firm no.",
+          "whyWeAsk": "We ask so nobody is surprised later. It is not used as a hard filter.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -651,8 +651,8 @@
             "matching"
           ],
           "weight": null,
-          "privacy": "Optional. Shown on your profile if you answer. Someone else can set having children as a firm no.",
-          "whyWeAsk": "You can skip this, or say prefer not to say. Neither is treated as having children. A yes can be a firm no for someone else.",
+          "privacy": "Optional. Shown on your profile if you answer. Having children is not a firm no.",
+          "whyWeAsk": "You can skip this, or say prefer not to say. Neither is treated as having children.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -1739,18 +1739,10 @@
           "weight": 3,
           "privacy": "Optional. Our team reads the note. Used for matching.",
           "whyWeAsk": null,
-          "helper": "A past marriage and having children can be firm no's. Skipping the children question, or prefer not to say, is not treated as a yes.",
+          "helper": "A past marriage and having children are not firm no's. Skipping the children question, or prefer not to say, is not treated as a yes.",
           "canHide": false,
           "spec": {
             "options": [
-              {
-                "id": "married",
-                "label": "Been married before"
-              },
-              {
-                "id": "children",
-                "label": "Has children"
-              },
               {
                 "id": "smoking",
                 "label": "Smoking"

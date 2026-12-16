@@ -39,17 +39,13 @@ Future<GoogleAccount?> signInWithGoogle() async {
     throw StateError('Google did not return a sign-in token.');
   }
   final credential = GoogleAuthProvider.credential(idToken: idToken);
-  final user = (await FirebaseAuth.instance.signInWithCredential(
-    credential,
-  )).user;
+  final user = (await FirebaseAuth.instance.signInWithCredential(credential))
+      .user;
   if (user == null) {
     throw StateError('Google did not return an account.');
   }
   final email = user.email ?? account.email;
-  return GoogleAccount(
-    uid: user.uid,
-    email: email.isEmpty ? null : email,
-  );
+  return GoogleAccount(uid: user.uid, email: email.isEmpty ? null : email);
 }
 
 Future<void> signOutGoogle() async {

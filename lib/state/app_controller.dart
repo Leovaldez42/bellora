@@ -119,8 +119,11 @@ class AppController extends ChangeNotifier {
     pendingEmail = null;
     pendingMethod = null;
     pendingUid = null;
+    draft = Draft.empty;
+    _draftTimer?.cancel();
     notifyListeners();
     await _store.writeSession(null);
+    await _store.writeDraft(draft);
     await signOutGoogle();
   }
 
