@@ -166,9 +166,7 @@ class EmptyState extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (label == null)
-          const GoldDiamond()
-        else
+        if (label != null) ...[
           Row(
             children: [
               const GoldDiamond(),
@@ -176,7 +174,8 @@ class EmptyState extends StatelessWidget {
               SmallCapsLabel(label: label!),
             ],
           ),
-        const SizedBox(height: BelloraSpacing.md),
+          const SizedBox(height: BelloraSpacing.md),
+        ],
         Text(title, style: text.headlineMedium),
         const SizedBox(height: BelloraSpacing.sm),
         Text(

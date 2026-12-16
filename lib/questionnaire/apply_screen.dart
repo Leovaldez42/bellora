@@ -427,8 +427,6 @@ class _ApplyScreenState extends State<ApplyScreen> {
     return ListView(
       children: [
         const SizedBox(height: BelloraSpacing.xxl),
-        const GoldDiamond(),
-        const SizedBox(height: BelloraSpacing.md),
         Text('Section done. Saved.', style: text.headlineLarge),
         const SizedBox(height: BelloraSpacing.md),
         Text('Next: ${upcoming.sectionTitle}.', style: text.bodyLarge),
