@@ -277,14 +277,22 @@ class _ApplyScreenState extends State<ApplyScreen> {
           style: text.bodyLarge?.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: BelloraSpacing.xl),
+        const _LegendRow(icon: Icons.edit_outlined, label: 'Optional'),
+        const _LegendRow(
+          icon: Icons.visibility_off_outlined,
+          label: 'You can hide this from your profile',
+        ),
         const _LegendRow(
           icon: Icons.visibility_outlined,
           label: 'Shown on your profile',
         ),
-        const _LegendRow(icon: Icons.tune, label: 'Used for matching'),
         const _LegendRow(
           icon: Icons.lock_outline,
           label: 'Only our team sees this',
+        ),
+        const _LegendRow(
+          icon: Icons.tune,
+          label: 'Used for matching, not shown on your profile',
         ),
       ],
     );
@@ -366,14 +374,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
           const SmallCapsLabel(label: 'Optional'),
           const SizedBox(height: BelloraSpacing.xs),
         ],
-        PrivacyLine(
-          label: question.privacy,
-          icon:
-              question.usage.contains('profile') &&
-                  !question.privacy.contains('only for our team')
-              ? Icons.visibility_outlined
-              : Icons.lock_outline,
-        ),
+        PrivacyLine(label: question.privacy, icons: privacyIcons(question)),
         const SizedBox(height: BelloraSpacing.md),
         Text(question.prompt, style: text.headlineMedium),
         if (question.helper != null) ...[
@@ -574,6 +575,31 @@ class _ApplyScreenState extends State<ApplyScreen> {
       ],
     );
   }
+}
+
+List<IconData> privacyIcons(Question question) {
+  final text = question.privacy.toLowerCase();
+  final withoutNegatives = text
+      .replaceAll('not shown', '')
+      .replaceAll('never shown', '');
+  final optional = !question.required || text.contains('optional');
+  final canHide = question.canHide || text.contains('you can hide');
+  final teamOnly =
+      text.contains('only for our team') ||
+      text.contains('only our review team') ||
+      text.contains('only our team');
+  final shown = withoutNegatives.contains('shown');
+  final notShown = text.contains('not shown') || text.contains('never shown');
+  final matching =
+      question.usage.contains('matching') || text.contains('matching');
+  final icons = <IconData>[];
+  if (optional) icons.add(Icons.edit_outlined);
+  if (canHide) icons.add(Icons.visibility_off_outlined);
+  if (shown) icons.add(Icons.visibility_outlined);
+  if (teamOnly) icons.add(Icons.lock_outline);
+  if (matching && notShown && !shown) icons.add(Icons.tune);
+  if (icons.isEmpty) icons.add(Icons.lock_outline);
+  return icons;
 }
 
 class _LegendRow extends StatelessWidget {

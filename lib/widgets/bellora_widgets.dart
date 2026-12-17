@@ -273,10 +273,10 @@ class BelloraPage extends StatelessWidget {
 }
 
 class PrivacyLine extends StatelessWidget {
-  const PrivacyLine({super.key, required this.label, required this.icon});
+  const PrivacyLine({super.key, required this.label, required this.icons});
 
   final String label;
-  final IconData icon;
+  final List<IconData> icons;
 
   @override
   Widget build(BuildContext context) {
@@ -284,8 +284,10 @@ class PrivacyLine extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: colors.goldText),
-        const SizedBox(width: BelloraSpacing.xs),
+        for (final icon in icons) ...[
+          Icon(icon, size: 18, color: colors.goldText),
+          const SizedBox(width: BelloraSpacing.xs),
+        ],
         Expanded(
           child: Text(
             label,

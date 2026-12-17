@@ -1683,10 +1683,9 @@
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile. Must-haves filter. Nice-to-haves add to the score.",
           "whyWeAsk": null,
-          "helper": "Mark each quality on its own. Nice-to-haves, up to 4.",
+          "helper": "Mark each quality on its own.",
           "canHide": false,
           "spec": {
-            "niceMax": 4,
             "options": [
               {
                 "id": "faith",

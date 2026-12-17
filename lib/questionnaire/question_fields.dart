@@ -698,12 +698,12 @@ class _QuestionFieldsState extends State<QuestionFields> {
     final must = stringList(_value['must']);
     final nice = stringList(_value['nice']);
     final mustMax = _int(widget.question.spec['mustMax']);
-    final niceMax = _int(widget.question.spec['niceMax']) ?? 4;
+    final niceMax = _int(widget.question.spec['niceMax']);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Must-haves ${must.length}. Nice-to-haves ${nice.length} of $niceMax.',
+          'Must-haves ${must.length}. Nice-to-haves ${nice.length}.',
           style: Theme.of(context).textTheme.bodySmall
               ?.copyWith(color: BelloraColors.of(context).textSecondary),
         ),
@@ -727,7 +727,7 @@ class _QuestionFieldsState extends State<QuestionFields> {
     required List<String> must,
     required List<String> nice,
     required int? mustMax,
-    required int niceMax,
+    required int? niceMax,
   }) {
     final inMust = must.contains(id);
     final inNice = nice.contains(id);
@@ -749,7 +749,7 @@ class _QuestionFieldsState extends State<QuestionFields> {
           _bucketChoice(
             label: 'Nice',
             selected: inNice,
-            enabled: inNice || nice.length < niceMax,
+            enabled: niceMax == null || inNice || nice.length < niceMax,
             onTap: () =>
                 _setBucket(id, 'nice', mustMax: mustMax, niceMax: niceMax),
           ),
@@ -798,7 +798,7 @@ class _QuestionFieldsState extends State<QuestionFields> {
     String id,
     String which, {
     required int? mustMax,
-    required int niceMax,
+    required int? niceMax,
   }) {
     final must = stringList(_value['must']);
     final nice = stringList(_value['nice']);
@@ -811,7 +811,7 @@ class _QuestionFieldsState extends State<QuestionFields> {
       }
     } else if (nice.contains(id)) {
       nice.remove(id);
-    } else if (nice.length < niceMax) {
+    } else if (niceMax == null || nice.length < niceMax) {
       must.remove(id);
       nice.add(id);
     }
