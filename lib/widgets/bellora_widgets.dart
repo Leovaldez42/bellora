@@ -98,10 +98,18 @@ class BelloraPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: BelloraSpacing.buttonHeight,
-      child: FilledButton(onPressed: onPressed, child: Text(label)),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: BelloraSpacing.buttonHeight,
+      ),
+      child: FilledButton(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        ),
+        child: Text(label, textAlign: TextAlign.center),
+      ),
     );
   }
 }
@@ -118,10 +126,18 @@ class BelloraSecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: BelloraSpacing.buttonHeight,
-      child: OutlinedButton(onPressed: onPressed, child: Text(label)),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: BelloraSpacing.buttonHeight,
+      ),
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        ),
+        child: Text(label, textAlign: TextAlign.center),
+      ),
     );
   }
 }

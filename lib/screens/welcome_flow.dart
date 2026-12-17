@@ -152,11 +152,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   label: 'Get started',
                   onPressed: () => context.go(signUpPath),
                 ),
-                const SizedBox(height: BelloraSpacing.sm),
-                BelloraSecondaryButton(
-                  label: 'I already have an account',
-                  onPressed: () => context.go('$signUpPath?mode=sign-in'),
-                ),
                 Center(
                   child: TextButton(
                     onPressed: () => context.push(whyPath),
@@ -298,7 +293,7 @@ class LegalScreen extends StatelessWidget {
               const SizedBox(height: BelloraSpacing.md),
             ],
           Text(
-            '17 December 2026. These words describe the app as it works today. A lawyer has not reviewed them.',
+            '17 December 2026. These words describe the app as it works today.',
             style: text.bodySmall?.copyWith(
               color: BelloraColors.of(context).textSecondary,
             ),

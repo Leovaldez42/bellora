@@ -105,6 +105,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
             'Continue with Google to send your application. A phone number is not asked here.',
             style: text.bodyLarge?.copyWith(color: colors.textSecondary),
           ),
+          const SizedBox(height: BelloraSpacing.sm),
+          Text(
+            'Already applied? Sign in with the same Google account.',
+            style: text.bodyMedium?.copyWith(color: colors.textSecondary),
+          ),
           if (emailSignUpEnabled) ...[
             const SizedBox(height: BelloraSpacing.lg),
             TextField(
