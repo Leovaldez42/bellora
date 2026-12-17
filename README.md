@@ -34,4 +34,4 @@ Appearance can follow the phone, or be set to light or dark.
 
 Fonts are Playfair Display and DM Sans, bundled under `assets/fonts/` (SIL Open Font License). The app does not download them at runtime.
 
-The founder note, privacy notice, and terms describe the app as it works today. A named contact for grievances is not published yet.
+The founder note is from Gaurav. Questions and complaints go to Gaurav Sharma at thinkbrewin@gmail.com.

@@ -189,7 +189,6 @@ class FounderNoteScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final colors = BelloraColors.of(context);
     return BelloraPage(
       onBack: () => context.pop(),
       child: ListView(
@@ -197,27 +196,15 @@ class FounderNoteScreen extends StatelessWidget {
           const SizedBox(height: BelloraSpacing.md),
           Text('A note from the founder', style: text.headlineLarge),
           const SizedBox(height: BelloraSpacing.lg),
-          ExcludeSemantics(
-            child: Container(
-              width: 88,
-              height: 88,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: colors.surfaceWarm,
-              ),
-              child: Text(
-                'B',
-                style: text.displayLarge?.copyWith(fontWeight: FontWeight.w400),
-              ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(BelloraSpacing.radiusCard),
+            child: Image.asset(
+              'assets/founder/gaurav.jpg',
+              semanticLabel: 'Gaurav',
             ),
           ),
-          const SizedBox(height: BelloraSpacing.xs),
-          Text('Leo', style: text.bodyLarge),
-          Text(
-            'Portrait to come',
-            style: text.bodySmall?.copyWith(color: colors.textSecondary),
-          ),
+          const SizedBox(height: BelloraSpacing.sm),
+          Text('Gaurav', style: text.bodyLarge),
           const SizedBox(height: BelloraSpacing.lg),
           Text(
             'I made Bellora because the other apps felt loud. A feed, a score, and a lot of people you were never going to meet.',
@@ -231,11 +218,6 @@ class FounderNoteScreen extends StatelessWidget {
           const SizedBox(height: BelloraSpacing.md),
           Text(
             'We do not run ads, and we do not sell what you write. Your surname, and your income if you choose to share it, stay with the team. There is no question about caste.',
-            style: text.bodyLarge,
-          ),
-          const SizedBox(height: BelloraSpacing.md),
-          Text(
-            'A photograph will sit in this circle. It is not ready.',
             style: text.bodyLarge,
           ),
           const SizedBox(height: BelloraSpacing.lg),
@@ -375,7 +357,7 @@ const _docs = {
       heading: 'Your choices',
     ),
     _LegalBlock(
-      'A named grievance officer is not published yet. Until that name is here, Delete account in Settings is how you remove what we hold.',
+      'For a question about your data, or a complaint, write to Gaurav Sharma at thinkbrewin@gmail.com. You can also remove what we hold with Delete account in Settings.',
       heading: 'Contact',
     ),
   ]),
@@ -408,13 +390,13 @@ const _docs = {
       heading: 'Ending it',
     ),
     _LegalBlock(
-      'These terms follow the laws of India. The app is a waitlist, offered as it works today. A named contact for complaints is not published yet.',
+      'These terms follow the laws of India. The app is a waitlist, offered as it works today. Complaints go to Gaurav Sharma at thinkbrewin@gmail.com.',
       heading: 'Law',
     ),
   ]),
   'rules': _LegalDoc('Community rules', [
     _LegalBlock(
-      'Introductions have not started, so there is no community to moderate yet. When they do, the rules for how people treat one another will be published here. A named contact for grievances is not published yet.',
+      'Introductions have not started, so there is no community to moderate yet. When they do, the rules for how people treat one another will be published here. Until then, complaints go to Gaurav Sharma at thinkbrewin@gmail.com.',
     ),
   ]),
 };

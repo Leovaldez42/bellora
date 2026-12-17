@@ -588,7 +588,7 @@ class AboutScreen extends StatelessWidget {
           Text('No ads. No selling data. Ever.', style: text.titleLarge),
           const SizedBox(height: BelloraSpacing.sm),
           Text(
-            'A named contact for grievances will be published before beta.',
+            'Questions and complaints: Gaurav Sharma, thinkbrewin@gmail.com.',
             style: text.bodyMedium?.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(height: BelloraSpacing.lg),

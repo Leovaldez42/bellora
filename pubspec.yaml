@@ -62,6 +62,7 @@ flutter:
 
   assets:
     - assets/questionnaire/v1.json
+    - assets/founder/gaurav.jpg
 
   fonts:
     - family: Playfair Display
