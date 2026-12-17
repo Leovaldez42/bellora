@@ -258,7 +258,7 @@ class _ConsentScreenState extends State<ConsentScreen> {
           ),
           const SizedBox(height: BelloraSpacing.md),
           Text(
-            'This wording is a placeholder until legal review. Your answers are sent when you submit the application.',
+            'Your answers are sent when you submit the application. The privacy notice and the terms say what we keep.',
             style: text.bodyMedium?.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(height: BelloraSpacing.md),

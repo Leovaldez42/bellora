@@ -34,4 +34,4 @@ Appearance can follow the phone, or be set to light or dark.
 
 Fonts are Playfair Display and DM Sans, bundled under `assets/fonts/` (SIL Open Font License). The app does not download them at runtime.
 
-The founder note, terms, and privacy notice are placeholders until the real text is written. A named contact for grievances is not published yet.
+The founder note, privacy notice, and terms describe the app as it works today. A named contact for grievances is not published yet.

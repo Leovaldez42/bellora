@@ -213,13 +213,29 @@ class FounderNoteScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: BelloraSpacing.xs),
+          Text('Leo', style: text.bodyLarge),
           Text(
             'Portrait to come',
             style: text.bodySmall?.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(height: BelloraSpacing.lg),
           Text(
-            'A short note will sit here, in the founder’s own words, beside a real photograph. It is not written yet.',
+            'I made Bellora because the other apps felt loud. A feed, a score, and a lot of people you were never going to meet.',
+            style: text.bodyLarge,
+          ),
+          const SizedBox(height: BelloraSpacing.md),
+          Text(
+            'This one is a waitlist. You write an application. A person reads it. When introductions start, you get one match the team chose, and a short list. There is nothing to swipe.',
+            style: text.bodyLarge,
+          ),
+          const SizedBox(height: BelloraSpacing.md),
+          Text(
+            'We do not run ads, and we do not sell what you write. Your surname, and your income if you choose to share it, stay with the team. There is no question about caste.',
+            style: text.bodyLarge,
+          ),
+          const SizedBox(height: BelloraSpacing.md),
+          Text(
+            'A photograph will sit in this circle. It is not ready.',
             style: text.bodyLarge,
           ),
           const SizedBox(height: BelloraSpacing.lg),
@@ -289,14 +305,18 @@ class LegalScreen extends StatelessWidget {
           Text(doc?.title ?? 'Not found', style: text.headlineLarge),
           const SizedBox(height: BelloraSpacing.lg),
           if (doc == null)
-            Text('This page is not in the preview.', style: text.bodyLarge)
+            Text('This page is not in the app.', style: text.bodyLarge)
           else
-            for (final paragraph in doc.paragraphs) ...[
-              Text(paragraph, style: text.bodyLarge),
+            for (final block in doc.blocks) ...[
+              if (block.heading != null) ...[
+                Text(block.heading!, style: text.titleLarge),
+                const SizedBox(height: BelloraSpacing.sm),
+              ],
+              Text(block.body, style: text.bodyLarge),
               const SizedBox(height: BelloraSpacing.md),
             ],
           Text(
-            'Version: not published. Date: not set.',
+            '17 December 2026. These words describe the app as it works today. A lawyer has not reviewed them.',
             style: text.bodySmall?.copyWith(
               color: BelloraColors.of(context).textSecondary,
             ),
@@ -307,28 +327,95 @@ class LegalScreen extends StatelessWidget {
   }
 }
 
-class _LegalDoc {
-  const _LegalDoc(this.title, this.paragraphs);
+class _LegalBlock {
+  const _LegalBlock(this.body, {this.heading});
 
-  final String title;
-  final List<String> paragraphs;
+  final String? heading;
+  final String body;
 }
 
-const _placeholder =
-    'This notice is not published yet. The full text will be written with legal review before anyone can create a real account. These words are a placeholder. They are not in force.';
+class _LegalDoc {
+  const _LegalDoc(this.title, this.blocks);
+
+  final String title;
+  final List<_LegalBlock> blocks;
+}
 
 const _docs = {
-  'terms': _LegalDoc('Terms of Use', [
-    _placeholder,
-    'The terms will cover membership, acceptable use, and how introductions work.',
-  ]),
   'privacy': _LegalDoc('Privacy notice', [
-    _placeholder,
-    'The notice will cover what Bellora keeps, who can see it, and how to delete it. The promise already stands: no ads, and no selling data.',
+    _LegalBlock(
+      'Bellora is a waitlist for adults who want a long-term relationship. This notice says what the app keeps today, who can see it, and how you can remove it.',
+    ),
+    _LegalBlock(
+      'We do not run ads, and we do not sell your answers or your email. There is no ad tracker in the app.',
+      heading: 'The promise',
+    ),
+    _LegalBlock(
+      'When you continue with Google, we receive the email address and the account id Google gives us. When you submit the application, we store your answers and the time you sent them. Until you submit, a draft can stay on this phone. Signing out clears that draft.',
+      heading: 'What we keep',
+    ),
+    _LegalBlock(
+      'We do not ask for a phone number, a photo, or a selfie in this version. We do not take payment. We do not ask about caste or community. Your city is whatever you type in the application. We do not collect a precise location.',
+      heading: 'What we do not keep',
+    ),
+    _LegalBlock(
+      'We keep the application so a person can read it and so you can hold a place on the waitlist. We use your date of birth to keep Bellora for adults. Each question says whether the answer is for a future profile, for matching, or only for the team. Your surname, and your income if you share it, stay with the team. They are not shown to other members, and income is not a match score and not a reason to turn you away. A past marriage and having children are not firm no’s.',
+      heading: 'Why',
+    ),
+    _LegalBlock(
+      'Google handles sign-in and stores the application in Firebase, in Mumbai. The team that reads applications can see what you submitted. Other members cannot see your application while Bellora is waitlisting. Introductions, chat, and profiles for other people are not open.',
+      heading: 'Who can see it',
+    ),
+    _LegalBlock(
+      'If you say you are under 18, we clear what you entered and do not keep an account. Bellora is only for people who are 18 or older.',
+      heading: 'Age',
+    ),
+    _LegalBlock(
+      'You can leave an answer blank when the question says it is optional. You can sign out, which clears the copy on this phone. Delete account, in Settings, removes the application we stored and the Google sign-in for Bellora. Sending the application again overwrites the one we already have.',
+      heading: 'Your choices',
+    ),
+    _LegalBlock(
+      'A named grievance officer is not published yet. Until that name is here, Delete account in Settings is how you remove what we hold.',
+      heading: 'Contact',
+    ),
+  ]),
+  'terms': _LegalDoc('Terms of Use', [
+    _LegalBlock(
+      'Bellora is a waitlist. You apply. A person reads the application. Introductions have not started. There is nothing to swipe, and nothing here is a match score.',
+    ),
+    _LegalBlock(
+      'You must be 18 or older. If you are not, we clear what you entered and you cannot have an account. You sign in with Google. By continuing, you agree to these terms and the privacy notice.',
+      heading: 'Who can join',
+    ),
+    _LegalBlock(
+      'You write the application yourself, and you tell the truth. Do not put someone else’s phone number, email, or address in an answer. Do not pretend to be another person.',
+      heading: 'Your application',
+    ),
+    _LegalBlock(
+      'A place on the waitlist is not a promise of a match, a conversation, or acceptance. We can decline an application. We do not decline someone for caste, and we do not ask that question. We do not use income, a past marriage, or children as a hard filter.',
+      heading: 'What we promise',
+    ),
+    _LegalBlock(
+      'Do not harass anyone, scrape the app, or use it to advertise. Chat is not open. When it opens, the same rule will apply, and these terms will be updated.',
+      heading: 'How to behave',
+    ),
+    _LegalBlock(
+      'There is no fee today. If a joining fee starts, it will be asked only after you are accepted, and these terms will say so before you pay. We do not run ads, and we do not sell your data.',
+      heading: 'Money and ads',
+    ),
+    _LegalBlock(
+      'You can delete the account in Settings. That removes the application we stored and the sign-in. We can close an account that breaks these terms.',
+      heading: 'Ending it',
+    ),
+    _LegalBlock(
+      'These terms follow the laws of India. The app is a waitlist, offered as it works today. A named contact for complaints is not published yet.',
+      heading: 'Law',
+    ),
   ]),
   'rules': _LegalDoc('Community rules', [
-    _placeholder,
-    'The rules will cover how people treat one another, and how reports are handled. A named contact for grievances will be published before beta.',
+    _LegalBlock(
+      'Introductions have not started, so there is no community to moderate yet. When they do, the rules for how people treat one another will be published here. A named contact for grievances is not published yet.',
+    ),
   ]),
 };
 
