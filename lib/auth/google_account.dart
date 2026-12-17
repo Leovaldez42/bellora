@@ -31,7 +31,9 @@ Future<GoogleAccount?> signInWithGoogle() async {
     account = await GoogleSignIn.instance.authenticate();
   } on GoogleSignInException catch (error) {
     if (error.code == GoogleSignInExceptionCode.canceled) return null;
-    debugPrint('Google sign-in failed: ${error.code.name}');
+    debugPrint(
+      'Google sign-in failed: ${error.code.name} ${error.description ?? ''}',
+    );
     rethrow;
   }
   final idToken = account.authentication.idToken;
@@ -46,6 +48,33 @@ Future<GoogleAccount?> signInWithGoogle() async {
   }
   final email = user.email ?? account.email;
   return GoogleAccount(uid: user.uid, email: email.isEmpty ? null : email);
+}
+
+/// A sentence for the screen when Google sign-in does not finish.
+String googleSignInFailure(Object error) {
+  if (error is GoogleSignInException) {
+    return switch (error.code) {
+      GoogleSignInExceptionCode.canceled ||
+      GoogleSignInExceptionCode.interrupted =>
+        'Google sign-in was closed. Try again.',
+      GoogleSignInExceptionCode.uiUnavailable =>
+        'Google sign-in could not open. Try again.',
+      GoogleSignInExceptionCode.clientConfigurationError ||
+      GoogleSignInExceptionCode.providerConfigurationError =>
+        'Google sign-in is not set up on this phone.',
+      _ => 'Google sign-in did not finish. Try again.',
+    };
+  }
+  if (error is StateError && error.message.isNotEmpty) return error.message;
+  return 'Google sign-in did not finish. Try again.';
+}
+
+/// Google and setup failures, or null when the error is something else.
+String? googleSignInFailureOrNull(Object error) {
+  if (error is GoogleSignInException || error is StateError) {
+    return googleSignInFailure(error);
+  }
+  return null;
 }
 
 Future<void> signOutGoogle() async {

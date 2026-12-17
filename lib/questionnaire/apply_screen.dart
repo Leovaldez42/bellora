@@ -456,17 +456,22 @@ class _ApplyScreenState extends State<ApplyScreen> {
     try {
       if (widget.controller.session?.uid == null) {
         final account = await signInWithGoogle();
-        if (account == null) return;
+        if (account == null) {
+          if (mounted) {
+            setState(() => _error = 'Google sign-in was closed. Try again.');
+          }
+          return;
+        }
         await widget.controller.attachGoogle(
           uid: account.uid,
           email: account.email,
         );
       }
       await widget.controller.submitApplication();
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
         setState(
-          () => _error = 'Could not send the application. Check the connection and try again.',
+          () => _error = googleSignInFailureOrNull(error) ?? 'Could not send the application. Check the connection and try again.',
         );
       }
     } finally {

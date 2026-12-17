@@ -57,12 +57,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
     });
     try {
       final account = await signInWithGoogle();
-      if (!mounted || account == null) return;
+      if (!mounted) return;
+      if (account == null) {
+        setState(() => _error = 'Google sign-in was closed. Try again.');
+        return;
+      }
       widget.controller.beginGoogle(uid: account.uid, email: account.email);
       context.go(consentPath);
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
-      setState(() => _error = 'Google sign-in did not finish. Try again.');
+      setState(() => _error = googleSignInFailure(error));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -110,6 +114,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
             'Already applied? Sign in with the same Google account.',
             style: text.bodyMedium?.copyWith(color: colors.textSecondary),
           ),
+          if (_error != null) ...[
+            const SizedBox(height: BelloraSpacing.sm),
+            Text(
+              _error!,
+              style: text.bodyMedium?.copyWith(color: colors.error),
+            ),
+          ],
           if (emailSignUpEnabled) ...[
             const SizedBox(height: BelloraSpacing.lg),
             TextField(
@@ -121,13 +132,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 if (_error != null) setState(() => _error = null);
               },
             ),
-            if (_error != null) ...[
-              const SizedBox(height: BelloraSpacing.xs),
-              Text(
-                _error!,
-                style: text.bodyMedium?.copyWith(color: colors.error),
-              ),
-            ],
           ],
           const SizedBox(height: BelloraSpacing.md),
           Wrap(
@@ -244,7 +248,7 @@ class _ConsentScreenState extends State<ConsentScreen> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = BelloraColors.of(context);
-    final ready = _adult && _answers;
+    final ready = _adult && _answers && _selfie && _notifications && _marketing;
     final email = widget.controller.pendingEmail;
     return BelloraPage(
       onBack: () => context.go(signUpPath),
