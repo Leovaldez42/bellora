@@ -1,4 +1,4 @@
-package app.bellora.bellora
+package app.thinkbrew.bellora
 
 import io.flutter.embedding.android.FlutterActivity
 
