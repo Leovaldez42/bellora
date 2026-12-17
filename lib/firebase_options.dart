@@ -28,7 +28,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: "365265548195",
     projectId: "bellora-match",
     storageBucket: "bellora-match.firebasestorage.app",
-    iosBundleId: "app.bellora.bellora",
+    iosBundleId: "app.thinkbrew.bellora",
     iosClientId: "365265548195-44j97g2c6s4ktq6firt4bhldf916cqpc.apps.googleusercontent.com",
   );
 }
