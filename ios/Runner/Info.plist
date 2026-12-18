@@ -66,8 +66,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Bellora asks for one photo so the team can check the application. It is not shown to other members while Bellora is waitlisting.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Bellora takes one photo with the front camera so the team can check the application. It is not shown to other members while Bellora is waitlisting.</string>
 	<key>GIDServerClientID</key>
 	<string>365265548195-69ogo2o1ri1pp2mgd58uio7dah4m5ale.apps.googleusercontent.com</string>
 	<key>GIDClientID</key>

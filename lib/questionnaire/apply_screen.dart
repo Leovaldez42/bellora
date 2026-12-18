@@ -475,10 +475,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
     return path != null && File(path).existsSync();
   }
 
-  Future<void> _choosePhoto() async {
+  Future<void> _takePhoto() async {
     try {
       final picked = await ImagePicker().pickImage(
-        source: ImageSource.gallery,
+        source: ImageSource.camera,
+        preferredCameraDevice: CameraDevice.front,
         maxWidth: 1280,
         maxHeight: 1280,
         imageQuality: 70,
@@ -487,7 +488,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       final bytes = await picked.readAsBytes();
       if (bytes.length > applicationPhotoMaxBytes) {
         if (mounted) {
-          setState(() => _error = 'Choose a smaller photo.');
+          setState(() => _error = 'Take another photo.');
         }
         return;
       }
@@ -495,7 +496,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       if (mounted) setState(() => _error = null);
     } catch (_) {
       if (mounted) {
-        setState(() => _error = 'Could not open that photo. Try another one.');
+        setState(() => _error = 'Could not open the camera. Try again.');
       }
     }
   }
@@ -545,7 +546,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         Text('A photo for the team', style: text.headlineLarge),
         const SizedBox(height: BelloraSpacing.sm),
         Text(
-          'Add one photo so we can filter fakes. This is not a selfie check.',
+          'Take one photo with the front camera so we can filter fakes. This is not a liveness check.',
           style: text.bodyLarge?.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: BelloraSpacing.lg),
@@ -563,8 +564,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
           const SizedBox(height: BelloraSpacing.md),
         ],
         BelloraSecondaryButton(
-          label: _hasPhoto ? 'Choose a different photo' : 'Choose a photo',
-          onPressed: _choosePhoto,
+          label: _hasPhoto ? 'Take it again' : 'Take a photo',
+          onPressed: _takePhoto,
         ),
       ],
     );
