@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bellora/auth/google_account.dart';
 import 'package:bellora/config/questionnaire_config.dart';
 import 'package:bellora/format/in_date.dart';
@@ -5,13 +7,15 @@ import 'package:bellora/questionnaire/answers.dart';
 import 'package:bellora/questionnaire/question_fields.dart';
 import 'package:bellora/routing/redirect.dart';
 import 'package:bellora/state/app_controller.dart';
+import 'package:bellora/storage/photo_store.dart';
 import 'package:bellora/theme/bellora_colors.dart';
 import 'package:bellora/theme/bellora_spacing.dart';
 import 'package:bellora/widgets/bellora_widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _ApplyStep { intro, resume, question, sectionDone, review }
+enum _ApplyStep { intro, resume, question, sectionDone, photo, review }
 
 class ApplyScreen extends StatefulWidget {
   const ApplyScreen({super.key, required this.controller});
@@ -38,6 +42,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     final next = firstUnansweredIndex(_config, answers);
     if (answers.isEmpty) {
       _step = _ApplyStep.intro;
+    } else if (next == null && widget.controller.draft.photoPath == null) {
+      _step = _ApplyStep.photo;
     } else if (next == null) {
       _step = _ApplyStep.review;
     } else {
@@ -74,16 +80,29 @@ class _ApplyScreenState extends State<ApplyScreen> {
   void _start() {
     final next = firstUnansweredIndex(_config, widget.controller.draft.answers);
     setState(() {
-      _index = next ?? 0;
       _error = null;
       _whyOpen = false;
-      _step = _ApplyStep.question;
+      if (next == null) {
+        _step = widget.controller.draft.photoPath == null
+            ? _ApplyStep.photo
+            : _ApplyStep.review;
+      } else {
+        _index = next;
+        _step = _ApplyStep.question;
+      }
     });
     widget.controller.markIntroSeen();
   }
 
   void _back() {
     if (_step == _ApplyStep.review) {
+      setState(() {
+        _step = _ApplyStep.photo;
+        _error = null;
+      });
+      return;
+    }
+    if (_step == _ApplyStep.photo) {
       setState(() {
         _index = _config.questions.length - 1;
         _step = _ApplyStep.question;
@@ -149,7 +168,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     final next = _index + 1;
     if (next >= _config.questions.length) {
       setState(() {
-        _step = _ApplyStep.review;
+        _step = _ApplyStep.photo;
         _error = null;
       });
       return;
@@ -188,6 +207,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       _ApplyStep.resume => _resume(),
       _ApplyStep.question => _questionBody(),
       _ApplyStep.sectionDone => _sectionDone(),
+      _ApplyStep.photo => _photo(),
       _ApplyStep.review => _review(),
     };
   }
@@ -222,6 +242,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
           ),
         ],
       ),
+      _ApplyStep.photo => _photoFooter(),
       _ApplyStep.review => _reviewFooter(),
     };
   }
@@ -273,7 +294,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ),
         const SizedBox(height: BelloraSpacing.sm),
         Text(
-          '${_config.questions.length} questions in ${_config.sections.length} sections. Photos and a selfie come later. Submit at the end to send your answers.',
+          '${_config.questions.length} questions in ${_config.sections.length} sections. After the questions, one photo for the team. Submit at the end to send your answers.',
           style: text.bodyLarge?.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: BelloraSpacing.xl),
@@ -449,6 +470,106 @@ class _ApplyScreenState extends State<ApplyScreen> {
     }).length;
   }
 
+  bool get _hasPhoto {
+    final path = widget.controller.draft.photoPath;
+    return path != null && File(path).existsSync();
+  }
+
+  Future<void> _choosePhoto() async {
+    try {
+      final picked = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1280,
+        maxHeight: 1280,
+        imageQuality: 70,
+      );
+      if (picked == null) return;
+      final bytes = await picked.readAsBytes();
+      if (bytes.length > applicationPhotoMaxBytes) {
+        if (mounted) {
+          setState(() => _error = 'Choose a smaller photo.');
+        }
+        return;
+      }
+      await widget.controller.savePhoto(picked.path);
+      if (mounted) setState(() => _error = null);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = 'Could not open that photo. Try another one.');
+      }
+    }
+  }
+
+  Widget _photoFooter() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_error != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: BelloraSpacing.sm),
+            child: Text(
+              _error!,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: BelloraColors.of(context).error),
+            ),
+          ),
+        BelloraPrimaryButton(
+          label: 'Next',
+          onPressed: _hasPhoto
+              ? () => setState(() {
+                  _step = _ApplyStep.review;
+                  _error = null;
+                })
+              : null,
+        ),
+        TextButton(
+          onPressed: _leave,
+          child: const Text('Save and finish later'),
+        ),
+      ],
+    );
+  }
+
+  Widget _photo() {
+    final text = Theme.of(context).textTheme;
+    final colors = BelloraColors.of(context);
+    final path = widget.controller.draft.photoPath;
+    return ListView(
+      children: [
+        const SizedBox(height: BelloraSpacing.lg),
+        const PrivacyLine(
+          label: 'Only our team sees this. It is not shown to other members while Bellora is waitlisting.',
+          icons: [Icons.lock_outline],
+        ),
+        const SizedBox(height: BelloraSpacing.md),
+        Text('A photo for the team', style: text.headlineLarge),
+        const SizedBox(height: BelloraSpacing.sm),
+        Text(
+          'Add one photo so we can filter fakes. This is not a selfie check.',
+          style: text.bodyLarge?.copyWith(color: colors.textSecondary),
+        ),
+        const SizedBox(height: BelloraSpacing.lg),
+        if (_hasPhoto && path != null) ...[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(BelloraSpacing.radiusCard),
+            child: Image.file(
+              File(path),
+              height: 280,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              semanticLabel: 'The photo for the team',
+            ),
+          ),
+          const SizedBox(height: BelloraSpacing.md),
+        ],
+        BelloraSecondaryButton(
+          label: _hasPhoto ? 'Choose a different photo' : 'Choose a photo',
+          onPressed: _choosePhoto,
+        ),
+      ],
+    );
+  }
+
   Future<void> _submit() async {
     setState(() {
       _submitting = true;
@@ -472,7 +593,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-          () => _error = googleSignInFailureOrNull(error) ?? 'Could not send the application. Check the connection and try again.',
+          () => _error =
+              googleSignInFailureOrNull(error) ??
+              (error is StateError
+                  ? error.message
+                  : 'Could not send the application. Check the connection and try again.'),
         );
       }
     } finally {
@@ -481,7 +606,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
   }
 
   Widget _reviewFooter() {
-    if (_missing > 0) {
+    if (_missing > 0 || !_hasPhoto) {
       return BelloraPrimaryButton(label: 'Back to home', onPressed: _leave);
     }
     final signedIn = widget.controller.session?.uid != null;
@@ -523,6 +648,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     final String message;
     if (missing > 0) {
       message = '$missing required answers are still open.';
+    } else if (!_hasPhoto) {
+      message = 'One photo for the team is still needed.';
     } else if (!signedIn) {
       message = 'Every required answer is on this phone. Sign in with Google to send the application.';
     } else if (sent) {
@@ -572,6 +699,24 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ),
           const SizedBox(height: BelloraSpacing.md),
         ],
+        Text('Photo', style: text.titleLarge),
+        const SizedBox(height: BelloraSpacing.xs),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text('A photo for the team', style: text.bodyLarge),
+          subtitle: Text(
+            _hasPhoto ? 'Added. Only the team sees this.' : 'Still needed.',
+            style: text.bodyMedium?.copyWith(
+              color: _hasPhoto ? colors.textSecondary : colors.error,
+            ),
+          ),
+          onTap: () {
+            setState(() {
+              _step = _ApplyStep.photo;
+              _error = null;
+            });
+          },
+        ),
       ],
     );
   }

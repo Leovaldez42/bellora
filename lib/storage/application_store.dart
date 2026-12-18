@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ApplicationStore {
@@ -6,13 +8,15 @@ class ApplicationStore {
     required String? email,
     required String version,
     required Map<String, dynamic> answers,
+    required Uint8List photo,
   }) {
     return FirebaseFirestore.instance.collection('applications').doc(uid).set({
       'email': email,
       'questionnaireVersion': version,
       'submittedAt': FieldValue.serverTimestamp(),
       'answers': _plain(answers),
-    });
+      'photo': Blob(photo),
+    }, SetOptions(merge: true));
   }
 
   Future<void> delete(String uid) {

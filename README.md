@@ -2,7 +2,7 @@
 
 Member app for Bellora: a waitlist for curated introductions, with no swiping and no ads.
 
-Sign in with Google. Submitting an application writes it to Firestore at `applications/{uid}` in the `bellora-match` project. Email codes are not sent yet, so that path is hidden. The app does not take payment.
+Sign in with Google. Submitting an application writes it to Firestore at `applications/{uid}` in the `bellora-match` project, including one photo for the team. Email codes are not sent yet, so that path is hidden. The app does not take payment.
 
 ## Run
 
@@ -26,7 +26,7 @@ Android config is `android/app/google-services.json`. iOS config is `ios/Runner/
 
 - Welcome, a founder note that is still a placeholder, and why personal questions are asked
 - Sign up with Google, then age and consent. Under 18 clears what was entered
-- The 39-question application from `assets/questionnaire/v1.json`
+- The 39-question application from `assets/questionnaire/v1.json`, then one required photo for the team
 - Home, which says Bellora is waitlisting. Chats stay closed until introductions start
 - Settings: appearance, sign out, and delete account. Signing out clears the application on that phone
 

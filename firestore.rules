@@ -1,0 +1,86 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Staff get a custom claim: { "role": "reviewer" } or { "role": "admin" }.
+    function isStaff() {
+      return signedIn()
+        && 'role' in request.auth.token
+        && request.auth.token.role in ['reviewer', 'admin'];
+    }
+
+    function memberFields() {
+      return ['email', 'questionnaireVersion', 'submittedAt', 'answers', 'photo'];
+    }
+
+    function validPhoto() {
+      return request.resource.data.photo is bytes
+        && request.resource.data.photo.size() > 0
+        && request.resource.data.photo.size() <= 900 * 1024;
+    }
+
+    function currentStatus() {
+      // Documents without a status are waitlisted.
+      return resource.data.get('status', 'waitlisted');
+    }
+
+    match /applications/{uid} {
+      allow get: if isOwner(uid) || isStaff();
+      allow list: if isStaff();
+
+      // First submission. The member never sets status; missing means waitlisted.
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(memberFields())
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.answers is map
+        && validPhoto();
+
+      // Editing answers and sending again, while waitlisted.
+      // Must be a merge write, so status and other server fields stay.
+      allow update: if isOwner(uid)
+        && currentStatus() == 'waitlisted'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(memberFields())
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.answers is map
+        && validPhoto();
+
+      // Delete account. The photo is a field on this document, so it goes too.
+      allow delete: if isOwner(uid);
+
+      // Staff can set status and the fields the member sees, but not rewrite answers.
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'statusUpdatedAt', 'acceptedAt', 'memberMessage', 'plan'
+        ])
+        && request.resource.data.status in ['waitlisted', 'accepted']
+        && request.resource.data.get('plan', 'founding') in ['founding', 'standard'];
+
+      allow delete: if isStaff();
+    }
+
+    // Reviewer-only notes and reason codes. Members can never read these.
+    match /reviews/{uid} {
+      allow read, write: if isStaff();
+    }
+
+    // Written by Cloud Functions (Admin SDK) only.
+    match /auditLog/{entryId} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

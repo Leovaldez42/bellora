@@ -113,7 +113,7 @@ class HomeScreen extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final next = firstUnansweredIndex(config, draft.answers);
     final started = draftHasContent(draft.answers);
-    final complete = started && next == null;
+    final complete = started && next == null && draft.photoPath != null;
     final question = next == null ? null : config.questions[next];
     final saved = started ? draft.updatedAt : null;
     final String body;
@@ -123,12 +123,15 @@ class HomeScreen extends StatelessWidget {
           'The application is about ${config.estimatedMinutes} minutes, mostly taps. Sending it is how you join the waitlist.';
       action = 'Start application';
     } else if (complete && _onWaitlist) {
-      body = 'Your application was sent. Photos and a selfie come later.';
+      body = 'Your application was sent. The photo stays with the team and is not shown to other members.';
       action = 'Review answers';
     } else if (complete) {
       body =
           'Your application is ready to send. That is what joins the waitlist.';
       action = 'Review answers';
+    } else if (started && next == null) {
+      body = 'The questions are done. One photo for the team is still needed.';
+      action = 'Continue';
     } else {
       body =
           'Section ${question!.sectionNumber} of ${question.sectionCount}, ${question.sectionTitle}.';
@@ -475,7 +478,7 @@ class SettingsScreen extends StatelessWidget {
           title: const Text('Delete account'),
           content: Text(
             hasAccount
-                ? 'This removes your application from Bellora and clears the answers on this phone.'
+                ? 'This removes your application and photo from Bellora and clears the answers on this phone.'
                 : 'This clears the application saved on this phone.',
           ),
           actions: [

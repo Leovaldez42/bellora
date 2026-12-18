@@ -6,6 +6,7 @@ import 'package:bellora/config/questionnaire_config.dart';
 import 'package:bellora/questionnaire/answers.dart';
 import 'package:bellora/storage/application_store.dart';
 import 'package:bellora/storage/local_store.dart';
+import 'package:bellora/storage/photo_store.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
@@ -124,6 +125,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     await _store.writeSession(null);
     await _store.writeDraft(draft);
+    await PhotoStore().deleteLocal();
     await signOutGoogle();
   }
 
@@ -147,6 +149,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     await _store.writeSession(null);
     await _store.writeDraft(draft);
+    await PhotoStore().deleteLocal();
     try {
       await signOutGoogle();
     } catch (_) {}
@@ -162,9 +165,21 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     await _store.writeSession(null);
     await _store.writeDraft(draft);
+    await PhotoStore().deleteLocal();
     try {
       await signOutGoogle();
     } catch (_) {}
+  }
+
+  Future<void> savePhoto(String sourcePath) async {
+    final path = await PhotoStore().saveCopy(sourcePath);
+    draft = draft.copy(
+      photoPath: path,
+      updatedAt: DateTime.now(),
+      clearSubmitted: true,
+    );
+    notifyListeners();
+    await flush();
   }
 
   Future<void> submitApplication() async {
@@ -172,11 +187,19 @@ class AppController extends ChangeNotifier {
     if (uid == null) {
       throw StateError('Sign in with Google before submitting.');
     }
+    final photo = await PhotoStore().readBytes(draft.photoPath);
+    if (photo == null || photo.isEmpty) {
+      throw StateError('Add a photo before submitting.');
+    }
+    if (photo.length > applicationPhotoMaxBytes) {
+      throw StateError('Choose a smaller photo.');
+    }
     await ApplicationStore().save(
       uid: uid,
       email: session?.email,
       version: draft.version,
       answers: draft.answers,
+      photo: photo,
     );
     draft = draft.copy(submittedAt: DateTime.now());
     notifyListeners();

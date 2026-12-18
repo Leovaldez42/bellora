@@ -66,6 +66,7 @@ class Draft {
     required this.updatedAt,
     required this.answers,
     this.submittedAt,
+    this.photoPath,
   });
 
   final String version;
@@ -73,6 +74,7 @@ class Draft {
   final DateTime? updatedAt;
   final DateTime? submittedAt;
   final Map<String, dynamic> answers;
+  final String? photoPath;
 
   static const empty = Draft(
     version: 'v1',
@@ -87,8 +89,10 @@ class Draft {
     DateTime? updatedAt,
     Map<String, dynamic>? answers,
     DateTime? submittedAt,
+    String? photoPath,
     bool clearUpdated = false,
     bool clearSubmitted = false,
+    bool clearPhoto = false,
   }) {
     return Draft(
       version: version ?? this.version,
@@ -96,6 +100,7 @@ class Draft {
       updatedAt: clearUpdated ? null : (updatedAt ?? this.updatedAt),
       answers: answers ?? this.answers,
       submittedAt: clearSubmitted ? null : (submittedAt ?? this.submittedAt),
+      photoPath: clearPhoto ? null : (photoPath ?? this.photoPath),
     );
   }
 
@@ -106,6 +111,7 @@ class Draft {
       'updatedAt': updatedAt?.toIso8601String(),
       'submittedAt': submittedAt?.toIso8601String(),
       'answers': answers,
+      'photoPath': photoPath,
     };
   }
 
@@ -114,6 +120,7 @@ class Draft {
     final answers = json['answers'];
     final updated = json['updatedAt'];
     final submitted = json['submittedAt'];
+    final photoPath = json['photoPath'];
     return Draft(
       version: json['version'] is String ? json['version'] as String : 'v1',
       seenIntro: json['seenIntro'] == true,
@@ -122,6 +129,7 @@ class Draft {
       answers: answers is Map
           ? answers.map((key, value) => MapEntry(key.toString(), value))
           : <String, dynamic>{},
+      photoPath: photoPath is String && photoPath.isNotEmpty ? photoPath : null,
     );
   }
 }

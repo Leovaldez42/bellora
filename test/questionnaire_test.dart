@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:bellora/config/questionnaire_config.dart';
 import 'package:bellora/format/in_date.dart';
 import 'package:bellora/questionnaire/answers.dart';
+import 'package:bellora/storage/local_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -93,5 +94,18 @@ void main() {
     }, DateTime(2026, 12, 16));
     expect(seeded['min'], 27);
     expect(seeded['max'], 35);
+  });
+
+  test('draft keeps the photo path', () {
+    const draft = Draft(
+      version: 'v1',
+      seenIntro: true,
+      updatedAt: null,
+      answers: <String, dynamic>{},
+      photoPath: '/tmp/bellora-application-photo.jpg',
+    );
+    final restored = Draft.fromJson(draft.toJson());
+    expect(restored.photoPath, '/tmp/bellora-application-photo.jpg');
+    expect(restored.copy(clearPhoto: true).photoPath, isNull);
   });
 }
