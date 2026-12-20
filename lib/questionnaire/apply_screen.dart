@@ -54,6 +54,15 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
   Question get _question => _config.questions[_index];
 
+  bool get _skipLabel {
+    final question = _question;
+    if (question.required) return false;
+    return isBlankAnswer(
+      question,
+      widget.controller.draft.answers[question.id],
+    );
+  }
+
   Future<void> _leave() async {
     await widget.controller.markIntroSeen();
     await widget.controller.flush();
@@ -268,7 +277,10 @@ class _ApplyScreenState extends State<ApplyScreen> {
             TextButton(onPressed: _back, child: const Text('Back')),
             const SizedBox(width: BelloraSpacing.sm),
             Expanded(
-              child: BelloraPrimaryButton(label: 'Next', onPressed: _next),
+              child: BelloraPrimaryButton(
+                label: _skipLabel ? 'Skip for now' : 'Next',
+                onPressed: _next,
+              ),
             ),
           ],
         ),
@@ -314,6 +326,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
         const _LegendRow(
           icon: Icons.tune,
           label: 'Used for matching, not shown on your profile',
+        ),
+        const SizedBox(height: BelloraSpacing.md),
+        Text(
+          'Questions marked Required need an answer. You can skip the ones marked Optional.',
+          style: text.bodyMedium?.copyWith(color: colors.textSecondary),
         ),
       ],
     );
@@ -367,9 +384,18 @@ class _ApplyScreenState extends State<ApplyScreen> {
     return ListView(
       children: [
         const SizedBox(height: BelloraSpacing.sm),
-        SmallCapsLabel(
-          label:
-              'Section ${question.sectionNumber} of ${question.sectionCount}',
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: SmallCapsLabel(
+                label:
+                    'Section ${question.sectionNumber} of ${question.sectionCount}',
+              ),
+            ),
+            const SizedBox(width: BelloraSpacing.xs),
+            RequirementTag(required: question.required),
+          ],
         ),
         const SizedBox(height: BelloraSpacing.xs),
         Semantics(
@@ -391,10 +417,6 @@ class _ApplyScreenState extends State<ApplyScreen> {
           style: text.bodyMedium?.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: BelloraSpacing.lg),
-        if (!question.required) ...[
-          const SmallCapsLabel(label: 'Optional'),
-          const SizedBox(height: BelloraSpacing.xs),
-        ],
         PrivacyLine(label: question.privacy, icons: privacyIcons(question)),
         const SizedBox(height: BelloraSpacing.md),
         Text(question.prompt, style: text.headlineMedium),
@@ -426,7 +448,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         if (!question.required) ...[
           const SizedBox(height: BelloraSpacing.sm),
           Text(
-            'This one is optional. Next will skip it if you leave it blank.',
+            'You can skip this one.',
             style: text.bodySmall?.copyWith(color: colors.textSecondary),
           ),
         ],
