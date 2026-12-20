@@ -685,7 +685,9 @@ class _QuestionFieldsState extends State<QuestionFields> {
         ),
         if (min > 0)
           Text(
-            'At least $min characters.',
+            widget.question.required
+                ? 'At least $min characters.'
+                : 'At least $min characters, if you answer.',
             style: Theme.of(context).textTheme.bodySmall
                 ?.copyWith(color: colors.textSecondary),
           ),

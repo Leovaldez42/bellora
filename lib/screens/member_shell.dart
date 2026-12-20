@@ -7,6 +7,8 @@ import 'package:bellora/state/app_controller.dart';
 import 'package:bellora/theme/bellora_colors.dart';
 import 'package:bellora/theme/bellora_spacing.dart';
 import 'package:bellora/widgets/bellora_widgets.dart';
+import 'package:bellora/widgets/meeting_rings.dart';
+import 'package:bellora/widgets/reveal.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,19 +83,31 @@ class HomeScreen extends StatelessWidget {
                   32 + MediaQuery.paddingOf(context).bottom,
                 ),
                 children: [
-                  const BelloraWordmark(size: 30),
-                  const SizedBox(height: BelloraSpacing.xl),
-                  EmptyState(
-                    label: 'Waitlist',
-                    title: _onWaitlist
-                        ? "You're on the waitlist."
-                        : 'Bellora is waitlisting.',
-                    body: _onWaitlist
-                        ? 'Introductions have not started. When a place opens, it will show up here. There is nothing to swipe.'
-                        : 'Introductions have not started. Send your application to join the waitlist. There is nothing to swipe.',
+                  const Reveal(child: BelloraWordmark(size: 30)),
+                  const SizedBox(height: BelloraSpacing.lg),
+                  const Reveal(
+                    delay: Duration(milliseconds: 90),
+                    child: MeetingRings(),
+                  ),
+                  const SizedBox(height: BelloraSpacing.lg),
+                  Reveal(
+                    delay: const Duration(milliseconds: 180),
+                    child: EmptyState(
+                      label: 'Introductions, with care',
+                      title: _onWaitlist
+                          ? "You're on the list."
+                          : 'Someone worth meeting is worth waiting for.',
+                      body: _onWaitlist
+                          ? 'Thank you for applying. A person on our team reads every application. When your introduction is ready, it will appear here.'
+                          : 'Bellora introduces people one thoughtful match at a time. Tell us about yourself, and a person on our team will read it.',
+                    ),
                   ),
                   const SizedBox(height: BelloraSpacing.xl),
-                  if (config != null) _applicationCard(context, config),
+                  if (config != null)
+                    Reveal(
+                      delay: const Duration(milliseconds: 300),
+                      child: _applicationCard(context, config),
+                    ),
                 ],
               ),
             ),
@@ -120,10 +134,10 @@ class HomeScreen extends StatelessWidget {
     final String action;
     if (!started) {
       body =
-          'The application is about ${config.estimatedMinutes} minutes, mostly taps. Sending it is how you join the waitlist.';
+          'About ${config.estimatedMinutes} minutes, mostly taps. Sending it puts you on the list.';
       action = 'Start application';
     } else if (complete && _onWaitlist) {
-      body = 'Your application was sent. The photo stays with the team and is not shown to other members.';
+      body = 'Your application is with our team. The photo stays with the team and is not shown to other members.';
       action = 'Review answers';
     } else if (complete) {
       body =
@@ -153,12 +167,54 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ],
+          if (started && !_onWaitlist) ...[
+            const SizedBox(height: BelloraSpacing.sm),
+            _ApplicationProgress(config: config, answers: draft.answers),
+          ],
           const SizedBox(height: BelloraSpacing.md),
-          BelloraPrimaryButton(
-            label: action,
-            onPressed: () => context.go(applyPath),
+          PressScale(
+            child: BelloraPrimaryButton(
+              label: action,
+              onPressed: () => context.go(applyPath),
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ApplicationProgress extends StatelessWidget {
+  const _ApplicationProgress({required this.config, required this.answers});
+
+  final QuestionnaireConfig config;
+  final Map<String, dynamic> answers;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    final total = config.questions.length;
+    final done = config.questions
+        .where((q) => isAnswered(q, answers[q.id]))
+        .length;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      label: '$done of $total questions answered',
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(99),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: total == 0 ? 0 : done / total),
+          duration: reduceMotion
+              ? Duration.zero
+              : const Duration(milliseconds: 600),
+          curve: Curves.easeOutCubic,
+          builder: (context, value, _) => LinearProgressIndicator(
+            value: value,
+            minHeight: 2,
+            backgroundColor: colors.hairline,
+            color: colors.gold,
+          ),
+        ),
       ),
     );
   }

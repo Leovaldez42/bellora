@@ -1,15 +1,19 @@
 import 'package:bellora/app.dart';
+import 'package:bellora/screens/member_shell.dart';
 import 'package:bellora/screens/welcome_flow.dart';
 import 'package:bellora/state/app_controller.dart';
 import 'package:bellora/storage/local_store.dart';
 import 'package:bellora/theme/bellora_spacing.dart';
 import 'package:bellora/theme/bellora_theme.dart';
 import 'package:bellora/widgets/bellora_widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(rootBundle.clear);
+
   testWidgets('welcome explains the idea and opens sign-up', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final controller = AppController(LocalStore());
@@ -67,6 +71,33 @@ void main() {
       tester.getSize(find.byType(FilledButton)).height,
       greaterThan(BelloraSpacing.buttonHeight),
     );
+  });
+
+  testWidgets('home shows at once with reduced motion', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final controller = AppController(LocalStore());
+    addTearDown(controller.dispose);
+    await controller.load();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildBelloraTheme(Brightness.light),
+        home: Builder(
+          builder: (context) {
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: true),
+              child: HomeScreen(controller: controller),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(
+      find.text('Someone worth meeting is worth waiting for.'),
+      findsOneWidget,
+    );
+    expect(find.text('INTRODUCTIONS, WITH CARE'), findsOneWidget);
+    expect(find.text('Start application'), findsOneWidget);
   });
 }
 

@@ -142,6 +142,75 @@ class BelloraSecondaryButton extends StatelessWidget {
   }
 }
 
+/// Small "Required" / "Optional" tag shown on every questionnaire question.
+class RequirementTag extends StatelessWidget {
+  const RequirementTag({super.key, required this.required});
+
+  final bool required;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    return Semantics(
+      label: required ? 'Required question' : 'Optional question',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration: BoxDecoration(
+          color: required ? colors.surfaceWarm : colors.accentTint,
+          borderRadius: BorderRadius.circular(99),
+        ),
+        child: Text(
+          required ? 'Required' : 'Optional',
+          style: TextStyle(
+            fontFamily: 'DM Sans',
+            fontSize: 12,
+            height: 16 / 12,
+            letterSpacing: 0.4,
+            fontWeight: FontWeight.w500,
+            color: required ? colors.textSecondary : colors.accent,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Gently scales its child to 0.98 while pressed. Visual only; the child
+/// still handles the tap.
+class PressScale extends StatefulWidget {
+  const PressScale({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<PressScale> {
+  bool _down = false;
+
+  void _set(bool value) {
+    if (_down != value) setState(() => _down = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return Listener(
+      onPointerDown: (_) => _set(true),
+      onPointerUp: (_) => _set(false),
+      onPointerCancel: (_) => _set(false),
+      child: AnimatedScale(
+        scale: _down && !reduceMotion ? 0.98 : 1,
+        duration: const Duration(milliseconds: 120),
+        curve: Curves.easeOut,
+        child: widget.child,
+      ),
+    );
+  }
+}
+
 class SmallCapsLabel extends StatelessWidget {
   const SmallCapsLabel({super.key, required this.label});
 

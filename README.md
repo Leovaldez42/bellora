@@ -26,8 +26,8 @@ Android config is `android/app/google-services.json`. iOS config is `ios/Runner/
 
 - Welcome, a founder note that is still a placeholder, and why personal questions are asked
 - Sign up with Google, then age and consent. Under 18 clears what was entered
-- The 39-question application from `assets/questionnaire/v1.json`, then one required photo taken with the front camera for the team
-- Home, which says Bellora is waitlisting. Chats stay closed until introductions start
+- The 35-question application from `assets/questionnaire/v1.json`, then one required photo taken with the front camera for the team
+- Home, which introduces the waitlist. Chats stay closed until introductions start. Removed questions are kept in `docs/archived-questions.md`
 - Settings: appearance, sign out, and delete account. Signing out clears the application on that phone
 
 Appearance can follow the phone, or be set to light or dark.

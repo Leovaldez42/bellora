@@ -1,7 +1,7 @@
 {
   "id": "v1",
   "locale": "en-IN",
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 9,
   "places": [
     {
       "state": "Andhra Pradesh",
@@ -311,7 +311,7 @@
         },
         {
           "id": "q3",
-          "prompt": "How do you describe yourself?",
+          "prompt": "What's your gender?",
           "type": "singleSelect",
           "required": true,
           "usage": [
@@ -435,7 +435,7 @@
         },
         {
           "id": "q7",
-          "prompt": "Which languages do you feel at home in?",
+          "prompt": "Which languages are you comfortable speaking?",
           "type": "multiSelect",
           "required": true,
           "usage": [
@@ -520,7 +520,7 @@
             "profile"
           ],
           "weight": null,
-          "privacy": "Optional. Shown on your profile if you add it.",
+          "privacy": "Shown on your profile if you add it.",
           "whyWeAsk": null,
           "helper": null,
           "canHide": false,
@@ -640,76 +640,6 @@
               }
             ]
           }
-        },
-        {
-          "id": "q12",
-          "prompt": "Do you have children?",
-          "type": "singleSelect",
-          "required": false,
-          "usage": [
-            "profile",
-            "matching"
-          ],
-          "weight": null,
-          "privacy": "Optional. Shown on your profile if you answer. Having children is not a firm no.",
-          "whyWeAsk": "You can skip this, or say prefer not to say. Neither is treated as having children.",
-          "helper": null,
-          "canHide": false,
-          "spec": {
-            "options": [
-              {
-                "id": "no",
-                "label": "No"
-              },
-              {
-                "id": "with_me",
-                "label": "Yes, they live with me"
-              },
-              {
-                "id": "elsewhere",
-                "label": "Yes, they live elsewhere"
-              },
-              {
-                "id": "prefer_not",
-                "label": "Prefer not to say"
-              }
-            ]
-          }
-        },
-        {
-          "id": "q13",
-          "prompt": "How do you feel about having children?",
-          "type": "singleSelect",
-          "required": true,
-          "usage": [
-            "matching",
-            "profile"
-          ],
-          "weight": 3,
-          "privacy": "Used for matching as a soft preference, never as a filter. Shown on your profile.",
-          "whyWeAsk": "This adds to a match score only. It is never a must-have or a hard filter.",
-          "helper": null,
-          "canHide": false,
-          "spec": {
-            "options": [
-              {
-                "id": "want",
-                "label": "I'd like children"
-              },
-              {
-                "id": "open",
-                "label": "I'm open to it"
-              },
-              {
-                "id": "unsure",
-                "label": "I'm not sure yet"
-              },
-              {
-                "id": "no",
-                "label": "I don't want children"
-              }
-            ]
-          }
         }
       ]
     },
@@ -784,27 +714,6 @@
                 "label": "Prefer not to say"
               }
             ]
-          }
-        },
-        {
-          "id": "q15",
-          "prompt": "How much does faith shape your daily life?",
-          "type": "slider",
-          "required": true,
-          "usage": [
-            "matching",
-            "profile"
-          ],
-          "weight": 3,
-          "privacy": "You can hide this from your profile. Used for matching.",
-          "whyWeAsk": "This sits beside faith, and you can hide it from your profile.",
-          "helper": null,
-          "canHide": true,
-          "spec": {
-            "min": 1,
-            "max": 5,
-            "minLabel": "Not at all",
-            "maxLabel": "At the centre of my life"
           }
         },
         {
@@ -952,26 +861,6 @@
           }
         },
         {
-          "id": "q19",
-          "prompt": "How involved should families be in choosing a partner?",
-          "type": "slider",
-          "required": true,
-          "usage": [
-            "matching"
-          ],
-          "weight": 3,
-          "privacy": "Used for matching. Not shown on your profile.",
-          "whyWeAsk": null,
-          "helper": null,
-          "canHide": false,
-          "spec": {
-            "min": 1,
-            "max": 5,
-            "minLabel": "Our decision, families informed",
-            "maxLabel": "Families closely involved"
-          }
-        },
-        {
           "id": "q20",
           "prompt": "What kind of home did you grow up in?",
           "type": "singleSelect",
@@ -981,7 +870,7 @@
             "profile"
           ],
           "weight": 1,
-          "privacy": "Optional. Shown on your profile and used lightly for matching.",
+          "privacy": "Shown on your profile and used lightly for matching.",
           "whyWeAsk": null,
           "helper": null,
           "canHide": false,
@@ -1056,6 +945,27 @@
           }
         },
         {
+          "id": "q23",
+          "prompt": "How does fitness fit into your life?",
+          "type": "slider",
+          "required": false,
+          "usage": [
+            "matching",
+            "profile"
+          ],
+          "weight": 1,
+          "privacy": "Shown on your profile if you answer.",
+          "whyWeAsk": null,
+          "helper": null,
+          "canHide": false,
+          "spec": {
+            "min": 1,
+            "max": 5,
+            "minLabel": "Not a focus",
+            "maxLabel": "Central to my routine"
+          }
+        },
+        {
           "id": "q22",
           "prompt": "Drinking and smoking: where do you stand?",
           "type": "pairedSelects",
@@ -1120,27 +1030,6 @@
                 ]
               }
             ]
-          }
-        },
-        {
-          "id": "q23",
-          "prompt": "How does fitness fit into your life?",
-          "type": "slider",
-          "required": false,
-          "usage": [
-            "matching",
-            "profile"
-          ],
-          "weight": 1,
-          "privacy": "Optional. Shown on your profile if you answer.",
-          "whyWeAsk": null,
-          "helper": null,
-          "canHide": false,
-          "spec": {
-            "min": 1,
-            "max": 5,
-            "minLabel": "Not a focus",
-            "maxLabel": "Central to my routine"
           }
         },
         {
@@ -1560,13 +1449,13 @@
           "id": "q33",
           "prompt": "In your own words, what kind of relationship are you hoping to build?",
           "type": "shortText",
-          "required": true,
+          "required": false,
           "usage": [
             "reviewer",
             "profile"
           ],
           "weight": null,
-          "privacy": "Shown on your profile. Our team reads it too.",
+          "privacy": "Shown on your profile if you answer. Our team reads it too.",
           "whyWeAsk": "A short prompt helps a person understand you. Keep phone numbers and links out for now.",
           "helper": "Keep contact details out for now. It's safer.",
           "canHide": false,
@@ -1585,7 +1474,7 @@
             "profile"
           ],
           "weight": null,
-          "privacy": "Optional. Shown on your profile.",
+          "privacy": "Shown on your profile.",
           "whyWeAsk": null,
           "helper": "Keep contact details out for now. It's safer.",
           "canHide": false,
@@ -1604,7 +1493,7 @@
             "profile"
           ],
           "weight": null,
-          "privacy": "Optional. Shown on your profile.",
+          "privacy": "Shown on your profile.",
           "whyWeAsk": null,
           "helper": "Keep contact details out for now. It's safer.",
           "canHide": false,
@@ -1736,9 +1625,9 @@
             "reviewer"
           ],
           "weight": 3,
-          "privacy": "Optional. Our team reads the note. Used for matching.",
+          "privacy": "Our team reads the note. Used for matching.",
           "whyWeAsk": null,
-          "helper": "A past marriage and having children are not firm no's. Skipping the children question, or prefer not to say, is not treated as a yes.",
+          "helper": "A past marriage and having children are not firm no's.",
           "canHide": false,
           "spec": {
             "options": [
