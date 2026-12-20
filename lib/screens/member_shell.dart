@@ -147,8 +147,7 @@ class HomeScreen extends StatelessWidget {
       body = 'The questions are done. One photo for the team is still needed.';
       action = 'Continue';
     } else {
-      body =
-          'Section ${question!.sectionNumber} of ${question.sectionCount}, ${question.sectionTitle}.';
+      body = 'Next chapter: ${question!.sectionTitle}.';
       action = 'Continue';
     }
     return QuietPanel(

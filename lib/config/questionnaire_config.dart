@@ -28,10 +28,12 @@ class QuestionSection {
     required this.id,
     required this.title,
     required this.questions,
+    this.milestone,
   });
 
   final String id;
   final String title;
+  final String? milestone;
   final List<Question> questions;
 }
 
@@ -176,6 +178,7 @@ class QuestionnaireConfig {
         QuestionSection(
           id: sectionId,
           title: title,
+          milestone: _optionalString(sectionMap['milestone']),
           questions: sectionQuestions,
         ),
       );

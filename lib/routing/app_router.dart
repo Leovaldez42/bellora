@@ -67,12 +67,32 @@ GoRouter buildRouter(AppController controller) {
       ),
       GoRoute(
         path: signUpPath,
-        builder: (context, state) {
-          return SignUpScreen(
+        pageBuilder: (context, state) => CustomTransitionPage<void>(
+          key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 420),
+          reverseTransitionDuration: const Duration(milliseconds: 320),
+          child: SignUpScreen(
             controller: controller,
             returning: state.uri.queryParameters['mode'] == 'sign-in',
-          );
-        },
+          ),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            if (MediaQuery.disableAnimationsOf(context)) return child;
+            final curved = CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeOutCubic,
+            );
+            return FadeTransition(
+              opacity: curved,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.02),
+                  end: Offset.zero,
+                ).animate(curved),
+                child: child,
+              ),
+            );
+          },
+        ),
       ),
       GoRoute(
         path: emailCodePath,

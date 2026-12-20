@@ -11,6 +11,8 @@ import 'package:bellora/storage/photo_store.dart';
 import 'package:bellora/theme/bellora_colors.dart';
 import 'package:bellora/theme/bellora_spacing.dart';
 import 'package:bellora/widgets/bellora_widgets.dart';
+import 'package:bellora/widgets/meeting_rings.dart';
+import 'package:bellora/widgets/reveal.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,8 +32,12 @@ class _ApplyScreenState extends State<ApplyScreen> {
   _ApplyStep _step = _ApplyStep.intro;
   int _index = 0;
   String? _error;
-  bool _whyOpen = false;
   bool _submitting = false;
+  bool _forward = true;
+
+  /// The chapter that just finished, while the beat is showing.
+  String? _finishedSectionId;
+  bool _finishedLastChapter = false;
 
   QuestionnaireConfig get _config => widget.controller.config!;
 
@@ -90,7 +96,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     final next = firstUnansweredIndex(_config, widget.controller.draft.answers);
     setState(() {
       _error = null;
-      _whyOpen = false;
+      _forward = true;
       if (next == null) {
         _step = widget.controller.draft.photoPath == null
             ? _ApplyStep.photo
@@ -108,22 +114,29 @@ class _ApplyScreenState extends State<ApplyScreen> {
       setState(() {
         _step = _ApplyStep.photo;
         _error = null;
+        _forward = false;
       });
       return;
     }
     if (_step == _ApplyStep.photo) {
       setState(() {
         _index = _config.questions.length - 1;
-        _step = _ApplyStep.question;
+        _finishedSectionId = _config.questions[_index].sectionId;
+        _finishedLastChapter = true;
+        _step = _ApplyStep.sectionDone;
         _error = null;
+        _forward = false;
       });
       return;
     }
     if (_step == _ApplyStep.sectionDone) {
       setState(() {
-        _index = (_index - 1).clamp(0, _config.questions.length - 1);
+        if (!_finishedLastChapter) {
+          _index = (_index - 1).clamp(0, _config.questions.length - 1);
+        }
         _step = _ApplyStep.question;
         _error = null;
+        _forward = false;
       });
       return;
     }
@@ -131,12 +144,15 @@ class _ApplyScreenState extends State<ApplyScreen> {
       setState(() {
         _index -= 1;
         _error = null;
-        _whyOpen = false;
+        _forward = false;
       });
       return;
     }
     if (_step == _ApplyStep.question) {
-      setState(() => _step = _ApplyStep.intro);
+      setState(() {
+        _step = _ApplyStep.intro;
+        _forward = false;
+      });
       return;
     }
     widget.controller.markIntroSeen();
@@ -144,6 +160,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
   }
 
   Future<void> _next() async {
+    _forward = true;
     final question = _question;
     var raw = widget.controller.draft.answers[question.id];
     if (question.type == 'rangeSlider' && !isAnswered(question, raw)) {
@@ -177,8 +194,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
     final next = _index + 1;
     if (next >= _config.questions.length) {
       setState(() {
-        _step = _ApplyStep.photo;
+        _finishedSectionId = _config.questions[_index].sectionId;
+        _finishedLastChapter = true;
+        _step = _ApplyStep.sectionDone;
         _error = null;
+        _forward = true;
       });
       return;
     }
@@ -187,7 +207,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
     setState(() {
       _index = next;
       _error = null;
-      _whyOpen = false;
+      _finishedSectionId = leaving;
+      _finishedLastChapter = false;
+      _forward = true;
       _step = leaving == entering
           ? _ApplyStep.question
           : _ApplyStep.sectionDone;
@@ -211,7 +233,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
   }
 
   Widget _body() {
-    return switch (_step) {
+    final child = switch (_step) {
       _ApplyStep.intro => _intro(),
       _ApplyStep.resume => _resume(),
       _ApplyStep.question => _questionBody(),
@@ -219,6 +241,39 @@ class _ApplyScreenState extends State<ApplyScreen> {
       _ApplyStep.photo => _photo(),
       _ApplyStep.review => _review(),
     };
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final key = _step == _ApplyStep.question
+        ? ValueKey('q-${_question.id}')
+        : ValueKey('step-${_step.name}');
+    final dx = _forward ? 12.0 : -12.0;
+    return AnimatedSwitcher(
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 320),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      layoutBuilder: (current, previous) => Stack(
+        fit: StackFit.expand,
+        alignment: Alignment.topCenter,
+        children: [...previous, ?current],
+      ),
+      transitionBuilder: (child, animation) {
+        final incoming = child.key == key;
+        final from = incoming ? dx : -dx;
+        return FadeTransition(
+          opacity: animation,
+          child: AnimatedBuilder(
+            animation: animation,
+            builder: (context, c) => Transform.translate(
+              offset: Offset(from * (1 - animation.value), 0),
+              child: c,
+            ),
+            child: child,
+          ),
+        );
+      },
+      child: KeyedSubtree(key: key, child: child),
+    );
   }
 
   Widget? _footer() {
@@ -243,7 +298,12 @@ class _ApplyScreenState extends State<ApplyScreen> {
         children: [
           BelloraPrimaryButton(
             label: 'Continue',
-            onPressed: () => setState(() => _step = _ApplyStep.question),
+            onPressed: () => setState(() {
+              _forward = true;
+              _step = _finishedLastChapter
+                  ? _ApplyStep.photo
+                  : _ApplyStep.question;
+            }),
           ),
           TextButton(
             onPressed: _leave,
@@ -298,15 +358,15 @@ class _ApplyScreenState extends State<ApplyScreen> {
     return ListView(
       children: [
         const SizedBox(height: BelloraSpacing.lg),
-        Text('The application', style: text.headlineLarge),
+        Text("Let's get to know you.", style: text.headlineLarge),
         const SizedBox(height: BelloraSpacing.md),
         Text(
-          'About ${_config.estimatedMinutes} minutes. Mostly taps. You can pause any time.',
+          'About ${_config.estimatedMinutes} minutes, mostly taps. You can pause any time.',
           style: text.bodyLarge,
         ),
         const SizedBox(height: BelloraSpacing.sm),
         Text(
-          '${_config.questions.length} questions in ${_config.sections.length} sections. After the questions, one photo for the team. Submit at the end to send your answers.',
+          'Nine short chapters. Each answer helps a person on our team understand who would suit you.',
           style: text.bodyLarge?.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: BelloraSpacing.xl),
@@ -346,7 +406,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         Text('Welcome back.', style: text.headlineLarge),
         const SizedBox(height: BelloraSpacing.md),
         Text(
-          "You're on Section ${question.sectionNumber} of ${question.sectionCount}, ${question.sectionTitle}.",
+          "You're in the chapter ${question.sectionTitle}.",
           style: text.bodyLarge,
         ),
         const SizedBox(height: BelloraSpacing.sm),
@@ -377,48 +437,32 @@ class _ApplyScreenState extends State<ApplyScreen> {
         .where((item) => item.sectionId == question.sectionId)
         .toList();
     final position = inSection.indexWhere((item) => item.id == question.id);
-    final progress = inSection.isEmpty
-        ? 0.0
-        : (position + 1) / inSection.length;
-    final saved = widget.controller.draft.updatedAt;
     return ListView(
       children: [
         const SizedBox(height: BelloraSpacing.sm),
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Expanded(
-              child: SmallCapsLabel(
-                label:
-                    'Section ${question.sectionNumber} of ${question.sectionCount}',
-              ),
-            ),
+            Expanded(child: SmallCapsLabel(label: question.sectionTitle)),
             const SizedBox(width: BelloraSpacing.xs),
             RequirementTag(required: question.required),
           ],
         ),
-        const SizedBox(height: BelloraSpacing.xs),
+        const SizedBox(height: BelloraSpacing.sm),
         Semantics(
           label:
-              'Section ${question.sectionNumber} of ${question.sectionCount}, ${question.sectionTitle}',
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 2,
-              backgroundColor: colors.hairline,
-              color: colors.gold,
+              'Chapter ${question.sectionNumber} of ${question.sectionCount}, question ${position + 1} of ${inSection.length} in this chapter',
+          excludeSemantics: true,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: ChapterDots(
+              count: question.sectionCount,
+              completed: question.sectionNumber - 1,
+              current: question.sectionNumber,
             ),
           ),
         ),
-        const SizedBox(height: BelloraSpacing.xs),
-        Text(
-          question.sectionTitle,
-          style: text.bodyMedium?.copyWith(color: colors.textSecondary),
-        ),
         const SizedBox(height: BelloraSpacing.lg),
-        PrivacyLine(label: question.privacy, icons: privacyIcons(question)),
-        const SizedBox(height: BelloraSpacing.md),
         Text(question.prompt, style: text.headlineMedium),
         if (question.helper != null) ...[
           const SizedBox(height: BelloraSpacing.sm),
@@ -426,13 +470,6 @@ class _ApplyScreenState extends State<ApplyScreen> {
             question.helper!,
             style: text.bodyMedium?.copyWith(color: colors.textSecondary),
           ),
-        ],
-        if (question.whyWeAsk != null) ...[
-          TextButton(
-            onPressed: () => setState(() => _whyOpen = !_whyOpen),
-            child: Text(_whyOpen ? 'Hide why we ask' : 'Why we ask'),
-          ),
-          if (_whyOpen) Text(question.whyWeAsk!, style: text.bodyMedium),
         ],
         const SizedBox(height: BelloraSpacing.md),
         QuestionFields(
@@ -445,17 +482,16 @@ class _ApplyScreenState extends State<ApplyScreen> {
             widget.controller.saveAnswer(question.id, answer);
           },
         ),
+        if (question.whyWeAsk != null) ...[
+          const SizedBox(height: BelloraSpacing.md),
+          WhyItHelps(text: question.whyWeAsk!),
+        ],
+        const SizedBox(height: BelloraSpacing.sm),
+        PrivacyLine(label: question.privacy, icons: privacyIcons(question)),
         if (!question.required) ...[
           const SizedBox(height: BelloraSpacing.sm),
           Text(
             'You can skip this one.',
-            style: text.bodySmall?.copyWith(color: colors.textSecondary),
-          ),
-        ],
-        if (saved != null) ...[
-          const SizedBox(height: BelloraSpacing.sm),
-          Text(
-            'Saved on this phone.',
             style: text.bodySmall?.copyWith(color: colors.textSecondary),
           ),
         ],
@@ -465,22 +501,67 @@ class _ApplyScreenState extends State<ApplyScreen> {
   }
 
   Widget _sectionDone() {
-    final finished = _config.questions[_index - 1];
-    final upcoming = _question;
+    final sections = _config.sections;
+    final index = sections.indexWhere((s) => s.id == _finishedSectionId);
+    final section = index < 0 ? sections.first : sections[index];
+    final doneCount = index < 0 ? 1 : index + 1;
+    final isLast = doneCount >= sections.length;
     final text = Theme.of(context).textTheme;
+    final colors = BelloraColors.of(context);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+
     return ListView(
       children: [
-        const SizedBox(height: BelloraSpacing.xxl),
-        Text('Section done. Saved.', style: text.headlineLarge),
-        const SizedBox(height: BelloraSpacing.md),
-        Text('Next: ${upcoming.sectionTitle}.', style: text.bodyLarge),
-        const SizedBox(height: BelloraSpacing.sm),
-        Text(
-          'You finished ${finished.sectionTitle}.',
-          style: text.bodyMedium?.copyWith(
-            color: BelloraColors.of(context).textSecondary,
+        const SizedBox(height: BelloraSpacing.xl),
+        Center(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: reduceMotion ? 1 : 0.94, end: 1),
+            duration: reduceMotion
+                ? Duration.zero
+                : const Duration(milliseconds: 700),
+            curve: Curves.easeOutCubic,
+            builder: (context, scale, child) =>
+                Transform.scale(scale: scale, child: child),
+            child: const MeetingRings(height: 110, arrive: true),
           ),
         ),
+        const SizedBox(height: BelloraSpacing.lg),
+        Reveal(
+          child: Center(
+            child: ChapterDots(count: sections.length, completed: doneCount),
+          ),
+        ),
+        const SizedBox(height: BelloraSpacing.lg),
+        Reveal(
+          delay: const Duration(milliseconds: 120),
+          child: Text(
+            isLast
+                ? 'That was the last chapter.'
+                : 'Chapter $doneCount of ${sections.length}',
+            textAlign: TextAlign.center,
+            style: text.bodyMedium?.copyWith(color: colors.textSecondary),
+          ),
+        ),
+        const SizedBox(height: BelloraSpacing.xs),
+        Reveal(
+          delay: const Duration(milliseconds: 200),
+          child: Text(
+            section.milestone ?? 'Thank you. Your answers are saved.',
+            textAlign: TextAlign.center,
+            style: text.headlineMedium,
+          ),
+        ),
+        if (!isLast) ...[
+          const SizedBox(height: BelloraSpacing.md),
+          Reveal(
+            delay: const Duration(milliseconds: 320),
+            child: Text(
+              'Next: ${_question.sectionTitle}.',
+              textAlign: TextAlign.center,
+              style: text.bodyLarge?.copyWith(color: colors.textSecondary),
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -542,6 +623,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ? () => setState(() {
                   _step = _ApplyStep.review;
                   _error = null;
+                  _forward = true;
                 })
               : null,
         ),
@@ -568,7 +650,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         Text('A photo for the team', style: text.headlineLarge),
         const SizedBox(height: BelloraSpacing.sm),
         Text(
-          'Take one photo with the front camera so we can filter fakes. This is not a liveness check.',
+          'Take one photo with the front camera. It helps us keep Bellora free of fake profiles. Only our team sees it, and it is deleted if you delete your account.',
           style: text.bodyLarge?.copyWith(color: colors.textSecondary),
         ),
         const SizedBox(height: BelloraSpacing.lg),
@@ -717,6 +799,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                   _index = index;
                   _step = _ApplyStep.question;
                   _error = null;
+                  _forward = true;
                 });
               },
             ),
@@ -737,6 +820,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             setState(() {
               _step = _ApplyStep.photo;
               _error = null;
+              _forward = true;
             });
           },
         ),
