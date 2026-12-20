@@ -20,7 +20,7 @@ The Android build uses Gradle 9.5, which cannot run on Java 27. On this Mac, Flu
 flutter config --jdk-dir=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 ```
 
-Android config is `android/app/google-services.json`. iOS config is `ios/Runner/GoogleService-Info.plist`. Both stay on this machine and are left out of git, so a fresh clone needs its own copies. The application id on Android and the bundle id on iPhone are `app.thinkbrew.bellora`. The version is 0.1.0.
+Android config is `android/app/google-services.json`. iOS config is `ios/Runner/GoogleService-Info.plist`. Both stay on this machine and are left out of git, so a fresh clone needs its own copies. The application id on Android and the bundle id on iPhone are `app.thinkbrew.bellora`. The version is 0.1.1 (version code 2).
 
 ## What you can walk through
 
