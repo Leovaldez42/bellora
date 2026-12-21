@@ -211,6 +211,90 @@ class _PressScaleState extends State<PressScale> {
   }
 }
 
+/// One quiet dot per chapter. Finished chapters are wine, the current
+/// chapter is a champagne ring, and the rest are faint outlines.
+class ChapterDots extends StatelessWidget {
+  const ChapterDots({
+    super.key,
+    required this.count,
+    required this.completed,
+    this.current,
+  });
+
+  final int count;
+  final int completed;
+
+  /// 1-based current chapter, while answering questions.
+  final int? current;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      label: '$completed of $count chapters done',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 1; i <= count; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: AnimatedContainer(
+                duration: reduceMotion
+                    ? Duration.zero
+                    : const Duration(milliseconds: 400),
+                curve: Curves.easeOutCubic,
+                width: i == current ? 9 : 7,
+                height: i == current ? 9 : 7,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: i <= completed
+                      ? colors.accent.withValues(alpha: 0.8)
+                      : const Color(0x00000000),
+                  border: Border.all(
+                    color: i == current
+                        ? colors.gold
+                        : i <= completed
+                        ? colors.accent.withValues(alpha: 0.8)
+                        : colors.controlOutline.withValues(alpha: 0.45),
+                    width: 1,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One quiet line: why this question helps find the right person.
+class WhyItHelps extends StatelessWidget {
+  const WhyItHelps({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = BelloraColors.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(padding: EdgeInsets.only(top: 2), child: GoldDiamond()),
+        const SizedBox(width: BelloraSpacing.xs),
+        Expanded(
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colors.textSecondary),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class SmallCapsLabel extends StatelessWidget {
   const SmallCapsLabel({super.key, required this.label});
 

@@ -20,11 +20,14 @@ void main() {
     addTearDown(controller.dispose);
     await controller.load();
     await tester.pumpWidget(BelloraApp(controller: controller));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
 
-    expect(find.text('No swiping.'), findsOneWidget);
+    expect(find.text('One introduction, chosen with care.'), findsOneWidget);
+    expect(find.text('No swiping.'), findsNothing);
     await tester.drag(find.byType(ListView), const Offset(0, -600));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(
       find.descendant(
         of: find.byType(WelcomeScreen),
@@ -34,9 +37,11 @@ void main() {
     );
 
     await tester.drag(find.byType(ListView), const Offset(0, 600));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('Get started'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Create your account'), findsOneWidget);
     expect(find.text('Continue with Google'), findsOneWidget);
     expect(
@@ -98,6 +103,21 @@ void main() {
     );
     expect(find.text('INTRODUCTIONS, WITH CARE'), findsOneWidget);
     expect(find.text('Start application'), findsOneWidget);
+  });
+
+  testWidgets('welcome shows at once with reduced motion', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final controller = AppController(LocalStore());
+    addTearDown(controller.dispose);
+    await controller.load();
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pumpWidget(BelloraApp(controller: controller));
+    await tester.pump();
+    expect(find.text('One introduction, chosen with care.'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
+    expect(find.text('Meet someone worth meeting.'), findsOneWidget);
   });
 }
 

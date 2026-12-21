@@ -89,6 +89,22 @@ void main() {
     expect(firstUnansweredIndex(config, answers), 1);
   });
 
+  test('every chapter has a milestone and every question has whyWeAsk', () {
+    expect(config.sections, hasLength(9));
+    for (final section in config.sections) {
+      expect(section.milestone, isNotNull);
+      expect(section.milestone, isNotEmpty);
+    }
+    for (final question in config.questions) {
+      expect(question.whyWeAsk, isNotNull);
+      expect(question.whyWeAsk, isNotEmpty);
+    }
+    expect(
+      config.questions.firstWhere((q) => q.id == 'q22').whyWeAsk,
+      'It helps us find someone whose habits suit yours. You can hide this from your profile.',
+    );
+  });
+
   test('q33 can be skipped', () {
     final prompt = config.questions.firstWhere((q) => q.id == 'q33');
     expect(prompt.required, isFalse);

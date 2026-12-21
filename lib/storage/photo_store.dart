@@ -17,6 +17,12 @@ class PhotoStore {
     return dest.path;
   }
 
+  Future<String> saveBytes(Uint8List bytes) async {
+    final dest = await localFile();
+    await dest.writeAsBytes(bytes, flush: true);
+    return dest.path;
+  }
+
   Future<Uint8List?> readBytes(String? path) async {
     if (path == null || path.isEmpty) return null;
     final file = File(path);

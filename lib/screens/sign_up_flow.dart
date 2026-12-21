@@ -241,7 +241,7 @@ class _ConsentScreenState extends State<ConsentScreen> {
       marketingConsent: _marketing,
     );
     if (!mounted) return;
-    context.go(applyPath);
+    context.go(widget.controller.openApplication ? applyPath : homePath);
   }
 
   @override
