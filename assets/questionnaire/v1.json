@@ -257,6 +257,7 @@
     {
       "id": "basics",
       "title": "The basics",
+      "milestone": "Thank you for starting. We now know what to call you, where you live, and the languages you feel at ease in.",
       "questions": [
         {
           "id": "q1",
@@ -269,7 +270,7 @@
           ],
           "weight": null,
           "privacy": "Your first name is shown on your profile. Your surname is only for our team.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Your first name is how your match will know you.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -356,7 +357,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile.",
-          "whyWeAsk": null,
+          "whyWeAsk": "So we only introduce you to people you'd like to meet.",
           "helper": "Choose every group you'd like to be introduced to.",
           "canHide": false,
           "spec": {
@@ -389,7 +390,7 @@
           ],
           "weight": 3,
           "privacy": "Your city is shown on your profile, and it decides which city's queue you join.",
-          "whyWeAsk": null,
+          "whyWeAsk": "So introductions start close to where you are.",
           "helper": "Search for a state or city. If yours is not listed, choose somewhere else.",
           "canHide": false,
           "spec": {}
@@ -405,7 +406,7 @@
           ],
           "weight": 3,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "It helps us know how far to look for someone who fits.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -444,7 +445,7 @@
           ],
           "weight": 2,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Sharing a language makes first conversations easier.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -521,7 +522,7 @@
           ],
           "weight": null,
           "privacy": "Shown on your profile if you add it.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Only if it matters to you. It helps your match picture you.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -534,6 +535,7 @@
     {
       "id": "looking",
       "title": "What you're looking for",
+      "milestone": "You've told us what you're hoping for, and when. That helps us introduce you to someone looking for the same thing.",
       "questions": [
         {
           "id": "q9",
@@ -546,7 +548,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Our team reads this too.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Knowing what you're hoping for helps us find someone hoping for the same.",
           "helper": "If you're still figuring it out, say so. A person will follow up kindly. It is not an automatic no.",
           "canHide": false,
           "spec": {
@@ -581,7 +583,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Our team reads this too.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Timing matters. We look for someone whose plans are close to yours.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -646,6 +648,7 @@
     {
       "id": "values",
       "title": "Values and beliefs",
+      "milestone": "What matters to you, and what you believe, shapes how two people build a life. We'll keep it in mind.",
       "questions": [
         {
           "id": "q14",
@@ -726,7 +729,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile. Same faith only is treated as a firm preference.",
-          "whyWeAsk": null,
+          "whyWeAsk": "So you're introduced to someone whose views on faith sit comfortably with yours.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -761,7 +764,7 @@
           ],
           "weight": 3,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "The values you choose tell us what a good match should bring.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -824,6 +827,7 @@
     {
       "id": "family",
       "title": "Family",
+      "milestone": "How you picture home, and family, tells us a lot about the life you'd like to share.",
       "questions": [
         {
           "id": "q18",
@@ -836,7 +840,7 @@
           ],
           "weight": 3,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Home life after marriage is easier when both people picture it the same way.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -871,7 +875,7 @@
           ],
           "weight": 1,
           "privacy": "Shown on your profile and used lightly for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "A little about where you come from helps your match understand you.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -900,6 +904,7 @@
     {
       "id": "everyday",
       "title": "Everyday life",
+      "milestone": "Everyday habits are where a relationship is really lived. Yours help us find someone whose days fit with yours.",
       "questions": [
         {
           "id": "q21",
@@ -912,7 +917,7 @@
           ],
           "weight": 3,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Food is part of everyday life together, so we look for someone comfortable with yours.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -955,7 +960,7 @@
           ],
           "weight": 1,
           "privacy": "Shown on your profile if you answer.",
-          "whyWeAsk": null,
+          "whyWeAsk": "It helps us find someone whose routine fits well with yours.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -976,7 +981,7 @@
           ],
           "weight": 2,
           "privacy": "You can hide this from your profile. Used for matching.",
-          "whyWeAsk": "You can hide this from your profile.",
+          "whyWeAsk": "It helps us find someone whose habits suit yours. You can hide this from your profile.",
           "helper": null,
           "canHide": true,
           "spec": {
@@ -1043,7 +1048,7 @@
           ],
           "weight": 2,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "How you spend your week shapes how much time you'll share.",
           "helper": "Choose a work rhythm, and up to two ways you like to spend weekends.",
           "canHide": false,
           "spec": {
@@ -1108,6 +1113,7 @@
     {
       "id": "work",
       "title": "Work and education",
+      "milestone": "Your work, and where you're heading, help us find someone who understands and respects your ambitions.",
       "questions": [
         {
           "id": "q25",
@@ -1121,7 +1127,7 @@
           ],
           "weight": 1,
           "privacy": "Shown on your profile. Our team can see it. Used lightly for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "It helps your match know a little about your path.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -1165,7 +1171,7 @@
           ],
           "weight": 1,
           "privacy": "Your field is shown on your profile. A job title is optional.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Your work is part of your life, and your match will want to know it.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -1237,7 +1243,7 @@
           ],
           "weight": 2,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "Ambitions that fit together make a shared future easier.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -1271,7 +1277,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile.",
-          "whyWeAsk": null,
+          "whyWeAsk": "It helps us find someone who sees partnership the way you do.",
           "helper": "Worded so it can fit any partnership.",
           "canHide": false,
           "spec": {
@@ -1342,6 +1348,7 @@
     {
       "id": "close",
       "title": "You, up close",
+      "milestone": "How you handle disagreement, and how you feel loved, say more than most profiles do. Thank you for sharing that.",
       "questions": [
         {
           "id": "q30",
@@ -1353,7 +1360,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile.",
-          "whyWeAsk": null,
+          "whyWeAsk": "How two people handle disagreement matters more than most things on a profile.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -1388,7 +1395,7 @@
           ],
           "weight": 2,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "So your match can understand how you feel cared for.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -1429,7 +1436,7 @@
           ],
           "weight": 2,
           "privacy": "Shown on your profile and used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "It helps us find someone who understands how you rest and recharge.",
           "helper": null,
           "canHide": false,
           "spec": {
@@ -1444,6 +1451,7 @@
     {
       "id": "words",
       "title": "In your own words",
+      "milestone": "Whatever you chose to write is read by a person on our team, and it helps them understand you.",
       "questions": [
         {
           "id": "q33",
@@ -1475,7 +1483,7 @@
           ],
           "weight": null,
           "privacy": "Shown on your profile.",
-          "whyWeAsk": null,
+          "whyWeAsk": "A small picture of your life helps the right person start a conversation.",
           "helper": "Keep contact details out for now. It's safer.",
           "canHide": false,
           "spec": {
@@ -1494,7 +1502,7 @@
           ],
           "weight": null,
           "privacy": "Shown on your profile.",
-          "whyWeAsk": null,
+          "whyWeAsk": "This is often what a match remembers about you.",
           "helper": "Keep contact details out for now. It's safer.",
           "canHide": false,
           "spec": {
@@ -1508,6 +1516,7 @@
     {
       "id": "meet",
       "title": "Who you'd like to meet",
+      "milestone": "You've told us who you'd like to meet. One photo for the team, then you can look over everything and send it.",
       "questions": [
         {
           "id": "q36",
@@ -1519,7 +1528,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile.",
-          "whyWeAsk": null,
+          "whyWeAsk": "So introductions are with people in the age range you'd like.",
           "helper": "It starts near your own age when we know your birthday. You can move it.",
           "canHide": false,
           "spec": {
@@ -1537,7 +1546,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile.",
-          "whyWeAsk": null,
+          "whyWeAsk": "So we look where you're happy to meet someone.",
           "helper": "Distance is softened if your city has few members.",
           "canHide": false,
           "spec": {
@@ -1571,7 +1580,7 @@
           ],
           "weight": 3,
           "privacy": "Used for matching. Not shown on your profile. Must-haves filter. Nice-to-haves add to the score.",
-          "whyWeAsk": null,
+          "whyWeAsk": "This tells us what matters most to you in a partner.",
           "helper": "Mark each quality on its own.",
           "canHide": false,
           "spec": {
@@ -1626,7 +1635,7 @@
           ],
           "weight": 3,
           "privacy": "Our team reads the note. Used for matching.",
-          "whyWeAsk": null,
+          "whyWeAsk": "So we don't introduce you to someone who wouldn't work for you.",
           "helper": "A past marriage and having children are not firm no's.",
           "canHide": false,
           "spec": {

@@ -3,6 +3,8 @@ import 'package:bellora/state/app_controller.dart';
 import 'package:bellora/theme/bellora_colors.dart';
 import 'package:bellora/theme/bellora_spacing.dart';
 import 'package:bellora/widgets/bellora_widgets.dart';
+import 'package:bellora/widgets/meeting_rings.dart';
+import 'package:bellora/widgets/reveal.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -53,12 +55,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   static const _panels = [
     (
-      'No swiping.',
-      'Bellora is a quiet place to apply. There is no feed, no likes, and nothing to swipe.',
+      'One introduction, chosen with care.',
+      'No feed, no likes, nothing to swipe. A person reads your application and chooses who you meet.',
     ),
     (
       'A real team reads every application.',
-      'A person reviews each application. Cities are kept near an even balance of women and men.',
+      'Each application is read by a person, not a score.',
     ),
     (
       'One hand-picked match, plus a short list.',
@@ -93,38 +95,53 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 12,
               ),
               children: [
-                const BelloraWordmark(),
-                const SizedBox(height: BelloraSpacing.md),
-                Text(
-                  'Meet someone worth meeting.',
-                  style: text.bodyLarge?.copyWith(color: colors.textSecondary),
+                const Reveal(child: BelloraWordmark()),
+                const SizedBox(height: BelloraSpacing.sm),
+                Reveal(
+                  delay: const Duration(milliseconds: 120),
+                  child: Text(
+                    'Meet someone worth meeting.',
+                    style: text.bodyLarge?.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
                 ),
-                const SizedBox(height: BelloraSpacing.lg),
-                SizedBox(
-                  height: pageHeight,
-                  child: PageView(
-                    controller: _controller,
-                    onPageChanged: (page) => setState(() => _page = page),
-                    children: [
-                      for (final panel in _panels)
-                        SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              Text(
-                                panel.$1,
-                                style: text.headlineLarge,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: BelloraSpacing.sm),
-                              Text(
-                                panel.$2,
-                                style: text.bodyLarge,
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
+                const SizedBox(height: BelloraSpacing.md),
+                const Reveal(
+                  delay: Duration(milliseconds: 60),
+                  duration: Duration(milliseconds: 900),
+                  offset: 0,
+                  child: MeetingRings(height: 140, arrive: true),
+                ),
+                const SizedBox(height: BelloraSpacing.md),
+                Reveal(
+                  delay: const Duration(milliseconds: 320),
+                  child: SizedBox(
+                    height: pageHeight,
+                    child: PageView(
+                      controller: _controller,
+                      onPageChanged: (page) => setState(() => _page = page),
+                      children: [
+                        for (final panel in _panels)
+                          SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Text(
+                                  panel.$1,
+                                  style: text.headlineLarge,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: BelloraSpacing.sm),
+                                Text(
+                                  panel.$2,
+                                  style: text.bodyLarge,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: BelloraSpacing.md),
@@ -148,26 +165,47 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                 ),
                 const SizedBox(height: BelloraSpacing.lg),
-                BelloraPrimaryButton(
-                  label: 'Get started',
-                  onPressed: () => context.go(signUpPath),
-                ),
-                Center(
-                  child: TextButton(
-                    onPressed: () => context.push(whyPath),
-                    child: const Text('Why Bellora asks personal questions'),
+                Reveal(
+                  delay: const Duration(milliseconds: 480),
+                  child: PressScale(
+                    child: BelloraPrimaryButton(
+                      label: 'Get started',
+                      onPressed: () => context.go(signUpPath),
+                    ),
                   ),
                 ),
-                Center(
-                  child: TextButton(
-                    onPressed: () => context.push(founderPath),
-                    child: const Text('A note from the founder'),
+                Reveal(
+                  delay: const Duration(milliseconds: 600),
+                  child: Column(
+                    children: [
+                      Text(
+                        'About 9 minutes to apply. Pause any time.',
+                        style: text.bodyMedium?.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      Center(
+                        child: TextButton(
+                          onPressed: () => context.push(whyPath),
+                          child: const Text(
+                            'Why Bellora asks personal questions',
+                          ),
+                        ),
+                      ),
+                      Center(
+                        child: TextButton(
+                          onPressed: () => context.push(founderPath),
+                          child: const Text('A note from the founder'),
+                        ),
+                      ),
+                      Text(
+                        'No ads. No selling data. Ever.',
+                        style: text.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
-                ),
-                Text(
-                  'No ads. No selling data. Ever.',
-                  style: text.bodyMedium,
-                  textAlign: TextAlign.center,
                 ),
               ],
             ),

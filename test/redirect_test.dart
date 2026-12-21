@@ -44,6 +44,21 @@ void main() {
     );
   });
 
+  test('a returning submitted account opens home', () {
+    expect(
+      belloraRedirect(
+        ready: true,
+        hasError: false,
+        signedIn: true,
+        openApplication: false,
+        location: consentPath,
+        hasPendingEmail: false,
+        hasPendingMethod: false,
+      ),
+      homePath,
+    );
+  });
+
   test('email code requires an address still in memory', () {
     expect(
       belloraRedirect(
