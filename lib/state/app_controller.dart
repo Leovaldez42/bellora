@@ -47,6 +47,7 @@ class AppController extends ChangeNotifier {
         await _store.writeDraft(draft);
       }
       await _attachFirebaseUser();
+      await restoreSubmittedApplication();
       loadError = null;
     } catch (error) {
       loadError = error;
@@ -91,6 +92,7 @@ class AppController extends ChangeNotifier {
     pendingUid = null;
     notifyListeners();
     await _store.writeSession(session);
+    await restoreSubmittedApplication();
   }
 
   Future<void> completeConsent({
@@ -113,6 +115,7 @@ class AppController extends ChangeNotifier {
     pendingUid = null;
     notifyListeners();
     await _store.writeSession(session);
+    await restoreSubmittedApplication();
   }
 
   Future<void> signOut() async {
@@ -223,6 +226,40 @@ class AppController extends ChangeNotifier {
       marketingConsent: current.marketingConsent,
     );
     await _store.writeSession(session);
+  }
+
+  Future<void> restoreSubmittedApplication() async {
+    final uid = session?.uid;
+    if (uid == null || uid.isEmpty) return;
+    final localInProgress =
+        draftHasContent(draft.answers) && draft.submittedAt == null;
+    if (localInProgress) return;
+    final alreadySubmitted =
+        draft.submittedAt != null && draftHasContent(draft.answers);
+    if (alreadySubmitted && await PhotoStore().exists(draft.photoPath)) {
+      return;
+    }
+    try {
+      final remote = await ApplicationStore().read(uid);
+      if (remote == null) return;
+      var photoPath = draft.photoPath;
+      final photo = remote.photo;
+      if (photo != null && photo.isNotEmpty) {
+        photoPath = await PhotoStore().saveBytes(photo);
+      }
+      draft = Draft(
+        version: remote.version,
+        seenIntro: true,
+        updatedAt: remote.submittedAt,
+        submittedAt: remote.submittedAt ?? DateTime.now(),
+        answers: remote.answers,
+        photoPath: photoPath,
+      );
+      notifyListeners();
+      await flush();
+    } catch (_) {
+      // Keep the local draft if the submitted application cannot be read.
+    }
   }
 
   void saveAnswer(String id, Map<String, dynamic> value) {
